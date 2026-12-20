@@ -816,5 +816,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   addEventListener('resize', () => pos.to(Math.min(pos.target, maxX())));
 })();
 </script>
+
+<style>
+#ask{border:0;border-radius:22px;padding:28px;max-width:min(460px,calc(100vw - 32px));color:#1d1d1f;background:#fff;
+font:inherit;text-align:right;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#ask::backdrop{background:rgba(5,9,14,.65)}
+#ask h2{font-size:1.5rem;margin:0 0 6px}#ask p{margin:0 0 14px;color:#555;line-height:1.5}
+#ask ol{margin:0 0 20px;padding:0 22px 0 0;line-height:1.6}#ask li{margin-bottom:6px}
+#ask .row{display:flex;gap:10px;flex-wrap:wrap}
+#ask .row>*{font:inherit;font-weight:600;border:0;border-radius:99px;padding:12px 24px;min-height:44px;cursor:pointer;text-decoration:none}
+#ask .yes{background:#1f9d63;color:#fff}#ask .no{background:#ececf0;color:#1d1d1f}
+#ask :focus-visible{outline:3px solid #7aa8ff;outline-offset:2px}
+</style>
+<dialog id="ask" dir="rtl" aria-labelledby="ask-title">
+  <h2 id="ask-title">להוריד את LootBox.AI?</h2>
+  <p>גרסה 2.6.9 ל-Windows 10/11, 106 MB.</p>
+  <ol>
+    <li>אחרי ההורדה פותחים את <span dir="ltr">LootBox.AI.Setup.exe</span>.</li>
+    <li>Windows עלול להזהיר, כי הקובץ עוד לא חתום דיגיטלית. המשך רק אם הורדת אותו מהאתר הזה.</li>
+    <li>מאשרים את בקשת ההתקנה של Windows.</li>
+  </ol>
+  <div class="row"><a class="yes" href="https://drive.usercontent.google.com/download?id=1gHvUFC1KtUQrDF5vd23sjb_-5txvBcQz&amp;export=download&amp;confirm=t">כן, להוריד</a><button class="no" type="button">לא עכשיו</button></div>
+</dialog>
+<script>
+{
+  const ask = document.getElementById('ask');
+  document.querySelector('a.btn-primary').addEventListener('click', e => {
+    if (ask.showModal) { e.preventDefault(); ask.showModal(); }
+  });
+  ask.querySelector('.no').addEventListener('click', () => ask.close());
+  ask.querySelector('.yes').addEventListener('click', () => setTimeout(() => ask.close(), 300));
+  ask.addEventListener('click', e => { if (e.target === ask) ask.close(); });
+}
+</script>
 </body>
 </html>
