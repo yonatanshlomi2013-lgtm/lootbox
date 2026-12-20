@@ -1,0 +1,254 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LootBox.AI - עזרה</title><style>
+:root{color-scheme:dark}
+body{background:#07111f;color:#dbe7f5;font:17px/1.65 "Segoe UI",Arial,sans-serif;margin:0}
+main{max-width:820px;margin:auto;padding:32px 22px 90px}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+nav a{background:#10233c;border:1px solid #24476f;border-radius:20px;padding:7px 16px;text-decoration:none}
+a{color:#63d3f5} h1{font-size:30px;margin:44px 0 8px} h2{font-size:21px;margin:30px 0 6px}
+h3{font-size:18px;margin:22px 0 4px} code{background:#10233c;border-radius:5px;padding:1px 6px;unicode-bidi:isolate;overflow-wrap:anywhere}
+table{display:block;overflow-x:auto;border-collapse:collapse;margin:14px 0;font-size:15px}
+td,th{border:1px solid #24476f;padding:8px 10px;text-align:start;vertical-align:top}
+blockquote{border-inline-start:3px solid #1e88ff;margin:14px 0;padding:2px 16px;color:#a9bdd6}
+section{border-top:1px solid #1b3554} section:first-of-type{border:0}
+</style></head><body><main><nav><a href="index.html">חזרה לדף הראשי</a><a href="#av">אנטי-וירוס והתרעות</a><a href="#privacy">פרטיות</a><a href="#trouble">פתרון תקלות</a></nav><section id="av"><h1>LootBox.AI והאנטי‑וירוס</h1>
+<p>אזהרת אבטחה אינה מוכיחה שקובץ זדוני, אבל גם אין להתעלם ממנה. LootBox.AI מבקש הרשאות מנהל ומשנה הגדרות מערכת, ולכן תוכנות אבטחה עשויות לבדוק או לחסום אותו. המסמך הזה מתאר את ההתנהגות, המגבלות, ואיך לבדוק חבילה לפני שמפעילים אותה.</p>
+<h2>למה בכלל מופיעה אזהרה?</h2>
+<p>אנטי‑וירוס לא בודק רק &quot;מי כתב את הקובץ&quot;, אלא גם <b>מה הקובץ עושה</b>. LootBox.AI עושה כמה דברים שגם תוכנות זדוניות עושות — אבל אצלנו הם גלויים, מוגבלים וניתנים לביטול:</p>
+<table>
+<tr><th>מה האפליקציה עושה</th><th>למה זה נראה חשוד</th><th>מה חשוב לדעת</th></tr>
+<tr><td>רצה עם הרשאות מנהל</td><td>תוכנה זדונית רוצה הרשאות גבוהות</td><td>מבקשת אישור UAC גלוי; בלי זה אי אפשר לשנות עדיפויות ותוכניות חשמל</td></tr>
+<tr><td>מקפיאה תהליכים של תוכנות אחרות</td><td>כך גם תוכנות כופר פוגעות בתהליכים</td><td>פעולות רבות מתועדות וניתנות לשחזור. יש גם פעולות מכוונות שנשארות, כמו השבתת תוכנות הפעלה, והן מדווחות בנפרד</td></tr>
+<tr><td>משנה עדיפות תהליכים</td><td>רגיל בכלי האצה, ובכלים זדוניים</td><td>רק מעלה את עדיפות המשחק, במידה מבוקרת</td></tr>
+<tr><td>קולטת מקשים גלובליים (F9/F10)</td><td>דומה ל‑keylogger</td><td>רק מאזינה למקשים ספציפיים שהגדרת; לא שומרת ולא שולחת הקשות</td></tr>
+<tr><td>משנה DPI של העכבר דרך HID</td><td>גישה ישירה לחומרה</td><td>רק לעכבר שלך, לבקשתך, עם שחזור ל‑DPI המקורי</td></tr>
+<tr><td>משנה את ה‑registry ותוכנית החשמל</td><td>שינוי מערכת</td><td>פעולות הפיכות נשמרות ביומן; בדוק את היומן ואת מסך החוקים כדי לראות מה השתנה</td></tr>
+<tr><td>משנה ערך אחד ב‑HKLM (עדיפות לחלון הקדמי)</td><td>כתיבה להגדרות המערכת, לא רק של המשתמש</td><td>זה הערך היחיד ב‑HKLM שהאפליקציה מורשית לכתוב אליו, לפי נתיב ושם מדויקים; כל ערך אחר נדחה בקוד. הערך הקודם נשמר ומוחזר כשהמשחק נגמר</td></tr>
+<tr><td>מקריאה הודעות בקול דרך PowerShell</td><td>PowerShell מוסתר שטוען קוד הוא הסימן המובהק של תוכנה זדונית</td><td>משתמשת בקול המובנה של Windows (SAPI) בלבד, בלי <code dir="ltr">Add-Type</code> (שמהדר DLL ל‑%TEMP%) ובלי פענוח base64. הטקסט עובר כנתון רגיל, לא כקוד</td></tr>
+<tr><td>כוללת את סביבת Python הרשמית</td><td>קובצי Python הם קובצי הרצה וספריות חיצוניות</td><td>המתקין כולל את סביבת Python החתומה של Python Software Foundation; הוא לא משנה התקנת Python אחרת במחשב</td></tr>
+<tr><td>יוצרת בהתקנה משימה מתוזמנת לתאורה (<code dir="ltr">LootBoxAI-Lighting</code>)</td><td>גם תוכנות זדוניות עולות לבד עם המחשב</td><td>רצה <b>בלי</b> הרשאות מנהל, ורק מחזירה את תאורת המקלדת בכניסה למחשב. ההסרה מוחקת אותה</td></tr>
+<tr><td>יוצרת משימה מתוזמנת להפעלה אוטומטית של העוזר, עם הרשאות מנהל</td><td>&quot;משימה מתוזמנת עם הרשאות גבוהות&quot; היא דרך נפוצה של תוכנה זדונית להישאר במחשב</td><td>נוצרת <b>רק</b> אם ביקשת, בשם המשתמש שלך, ורק בכניסה שלך למחשב. המשימה מפעילה את <code dir="ltr">pythonw.exe</code> ישירות — בלי מעטפת <code dir="ltr">cmd</code>, בלי להסתיר את המשימה, ובלי שירות או דרייבר. &quot;בטל הפעלה אוטומטית&quot; מוחק אותה לגמרי</td></tr>
+</table>
+<p><b>נקודה חשובה:</b> החבילה כוללת קוד Python קריא. אפשר לעיין בו, אך קריאות הקוד כשלעצמה אינה הוכחה לבטיחות. קרא את <code dir="ltr">SECURITY.md</code> ואת מקור החבילה לפני הפעלה.</p>
+<h2>פרטיות, רשת ושחזור</h2>
+<ul>
+<li><b>אין טלמטריה.</b> ההגדרות, הלוג והמודל המקומי נשמרים במחשב.</li>
+<li><b>יש פעולות רשת.</b> הורדת מודל AI (huggingface.co) לפי לחיצה, בדיקת עדכון בכל פתיחה אם הוגדרה כתובת עדכון, ופינג (ICMP) לנתב ול-1.1.1.1 בזמן שהחלון פתוח. פירוט מלא: <code dir="ltr">docs/פרטיות.md</code>. אם מפעילים Claude, ההודעות נשלחות ל-Anthropic. אל תפעיל Claude אם אינך רוצה לשלוח את תוכן השיחה לשירות חיצוני.</li>
+<li><b>דוחות נשארים מקומיים.</b> דוח בעיה נוצר כקובץ ZIP במחשב; המשתמש בוחר אם לשתף אותו.</li>
+<li><b>השחזור אינו הבטחה שכל פעולה מתהפכת.</b> פעולות רבות מתועדות וחוזרות לאחור, אך יש פעולות שמסומנות כקבועות. בדוק את ההודעות ואת היומן.</li>
+<li><b>מוותרת על ההרשאה המסוכנת.</b> מיד עם ההפעלה היא מסירה מעצמה את ההרשאה (SeDebugPrivilege) שמאפשרת לגעת בתהליכי מערכת. אחרי זה הקרנל עצמו חוסם גישה כזו — לא רק בדיקה בקוד.</li>
+<li><b>לא נוגעת בתהליכים מוגנים.</b> שירותי המערכת, המשחק עצמו וכלי המדידה מוגנים מפני הקפאה.</li>
+</ul>
+<h2>מה לעשות אם Windows מציג אזהרה</h2>
+<h3>SmartScreen (&quot;Windows protected your PC&quot;)</h3>
+<p>ייתכן ש-Windows לא מכיר את המפרסם או את הקובץ. זה לא קובע אם הקובץ בטוח או מסוכן.</p>
+<ol>
+<li>ודא שהורדת את החבילה ממקור שאתה סומך עליו.</li>
+<li>בדוק שה-SHA-256 תואם לערך שהגיע בערוץ אמין. Hash שמגיע מאותו מקור לא מוכר מאמת שלמות הורדה בלבד, לא זהות מפרסם.</li>
+<li>אם אינך בטוח במקור או שהערך לא תואם, אל תפעיל את הקובץ ואל תכבה את האנטי-וירוס.</li>
+</ol>
+<h3>Windows Defender חוסם או מוחק קובץ</h3>
+<ol>
+<li>פתח <b>Windows Security</b> → <b>Virus &amp; threat protection</b>.</li>
+<li>תחת <b>Protection history</b> מצא את הפריט ובדוק את שם האיום והקובץ המדויק.</li>
+<li>אל תבחר <b>Allow</b> או תוסיף חריג לפני שאימתת את מקור הקובץ, את ה-hash, ואת הסיבה לחסימה. אפשר לשלוח דוח זיהוי שגוי לספק האנטי-וירוס.</li>
+</ol>
+<h3>להוסיף חריג לתיקייה (אם הבעיה חוזרת)</h3>
+<ol>
+<li><b>Windows Security</b> → <b>Virus &amp; threat protection</b> → <b>Manage settings</b>.</li>
+<li>גלול ל‑<b>Exclusions</b> → <b>Add or remove exclusions</b> → <b>Add an exclusion</b> → <b>Folder</b>.</li>
+<li>בחר את התיקייה של LootBox.AI.</li>
+</ol>
+<blockquote>
+<p>אל תוסיף חריג גורף לתיקייה כדי לעקוף התרעה. אם ספק האבטחה אישר שמדובר בזיהוי שגוי, פעל לפי ההנחיות שלו לקובץ המדויק.</p>
+</blockquote>
+<h3>Norton (כולל Norton 360 for Gamers)</h3>
+<p>אם Norton מותקן, בדוק את מקור ההתרעה ואת הפריט המדויק ב-Norton Security History.</p>
+<ul>
+<li><b><code dir="ltr">IDP.Generic</code>:</b> זהו שם זיהוי כללי; אי אפשר להסיק ממנו לבדו אם הקובץ בטוח.</li>
+<li><b>מה לעשות:</b> בדוק את מקור הקובץ ואת ה-hash, ועיין בפרטי החסימה. אל תשחזר או תוסיף חריג אם אינך בטוח.</li>
+<li><b>דיווח על זיהוי שגוי ל-Norton:</b> ב-https://submit.norton.com, עם הטקסט באנגלית שבהמשך.</li>
+</ul>
+<h2>דיווח על זיהוי שגוי (False Positive)</h2>
+<p>אם בדקת את הקובץ וספק האבטחה עדיין מסמן אותו, אפשר לשלוח את הקובץ לבדיקה אצל היצרן. אל תצהיר שהוא בטוח אם לא בדקת את התנהגותו. הטקסט הבא הוא טיוטה שצריך להתאים למה שקורה בפועל:</p>
+<p><b>Microsoft Defender:</b> https://www.microsoft.com/wdsi/filesubmission</p>
+<p>(Submit as *Software developer* → choose *Incorrect detection / false positive*.)</p>
+<p>Suggested description:</p>
+<blockquote>
+<p>LootBox.AI is a Windows gaming assistant distributed as readable Python code.</p>
+<p>It monitors game FPS from supported external sources and can apply system</p>
+<p>changes after requesting administrator permission. Many actions are logged</p>
+<p>and reversible; some are intentionally persistent and reported to the user.</p>
+<p>It has no telemetry. Optional network activity includes requested model and</p>
+<p>PresentMon downloads; Claude chat sends messages to Anthropic when enabled.</p>
+</blockquote>
+<p>התאם את הטקסט אם משהו השתנה באפליקציה.</p>
+<h2>חתימת קוד</h2>
+<p>חתימת קוד מזהה את המפרסם ומאפשרת לבדוק אם קובץ חתום שונה מאז החתימה. היא אינה מבטיחה שכל אנטי-וירוס או SmartScreen יאשרו את הקובץ; מוניטין, תהליך ההפצה וההתנהגות בפועל עדיין משפיעים. עלויות ותנאים משתנים לפי ספק.</p></section><section id="privacy"><h1>פרטיות ב-LootBox.AI</h1>
+<p>המסמך נכתב לפי הקוד של גרסה 2.6.9. הוא מתאר מה נשמר, מה יוצא לרשת, ואיך מוחקים הכול.</p>
+<blockquote>
+<p><b>טיוטה.</b> פרטי המוכר יפורסמו לפני תחילת המכירה — עורך דין צריך לעבור על המסמך לפני מכירה.</p>
+</blockquote>
+<h2>בקצרה</h2>
+<ul>
+<li>אין טלמטריה. LootBox לא שולח למוכר שום מידע על השימוש שלך.</li>
+<li>אין חשבון, אין הרשמה, ואין מזהה שנשלח לשרת של המוכר.</li>
+<li>הנתונים שלך נשמרים במחשב שלך בלבד.</li>
+<li>LootBox מתחבר לרשת רק במקרים שמפורטים כאן.</li>
+</ul>
+<h2>מה נשמר במחשב ואיפה</h2>
+<h3><code dir="ltr">%ProgramData%\LootBoxAI</code> (לכל המשתמשים במחשב)</h3>
+<table>
+<tr><th>קובץ</th><th>מה יש בו</th></tr>
+<tr><td><code dir="ltr">laws.json</code></td><td>ההגדרות והחוקים שלך</td></tr>
+<tr><td><code dir="ltr">lootbox.log</code></td><td>יומן עבודה. עשוי לכלול שמות של משחקים ותוכנות</td></tr>
+<tr><td><code dir="ltr">session-journal.jsonl</code>, <code dir="ltr">session-history.jsonl</code></td><td>רשימת השינויים שנעשו, כדי שאפשר יהיה לשחזר אותם</td></tr>
+<tr><td><code dir="ltr">results.jsonl</code>, <code dir="ltr">result-feedback.json</code></td><td>תוצאות לפני ואחרי משחק, ותשובות &quot;עזר או לא&quot; שלך</td></tr>
+<tr><td><code dir="ltr">live.json</code></td><td>מדדי FPS בזמן אמת</td></tr>
+<tr><td><code dir="ltr">commands.jsonl</code>, <code dir="ltr">command-results.jsonl</code>, <code dir="ltr">daemon.pid</code></td><td>תקשורת בין החלון לעוזר</td></tr>
+<tr><td><code dir="ltr">update-check.json</code>, תיקיית <code dir="ltr">updates</code></td><td>תוצאת בדיקת העדכון האחרונה, ומתקין שהורד</td></tr>
+</table>
+<h3><code dir="ltr">%APPDATA%\LootBox.AI</code> (למשתמש Windows הנוכחי)</h3>
+<table>
+<tr><th>קובץ</th><th>מה יש בו</th></tr>
+<tr><td><code dir="ltr">chat-history.jsonl</code></td><td>השיחות שלך בלשונית AI (עד 1,000 הודעות אחרונות)</td></tr>
+<tr><td><code dir="ltr">learned.json</code></td><td>ניסוחים שאישרת, כדי שהצ&#x27;אט יבין אותך טוב יותר</td></tr>
+<tr><td><code dir="ltr">unknown.jsonl</code></td><td>משפטים שהצ&#x27;אט לא הבין</td></tr>
+<tr><td><code dir="ltr">inventory.json</code></td><td>רשימת התוכנות המותקנות והמפרט של המחשב, מהסריקה הראשונה</td></tr>
+<tr><td><code dir="ltr">claude.key</code></td><td>מפתח Claude שלך, מוצפן ב-DPAPI. רק אם חיברת מפתח</td></tr>
+<tr><td><code dir="ltr">claude.json</code></td><td>מזהה אקראי של ההתקנה. הוא לא נשלח כשמשתמשים במפתח שלך</td></tr>
+</table>
+<h3><code dir="ltr">%LOCALAPPDATA%\LootBox.AI\ai\models</code></h3>
+<p>מודלי ה-AI שהורדת. גודל כל מודל מופיע על הכפתור לפני ההורדה.</p>
+<h3>בתיקיית ההתקנה</h3>
+<ul>
+<li><code dir="ltr">tools\PresentMon.exe</code> (כלי מדידת FPS שמצורף).</li>
+</ul>
+<h3>דוח בעיה</h3>
+<p>כפתור &quot;שלח דוח בעיה&quot; יוצר קובץ ZIP בשולחן העבודה. הוא כולל פרטי מחשב, את ההגדרות, בדיקת רשת של 8 שניות וסוף היומן. שם המשתמש ושם המחשב מוחלפים ב-<code dir="ltr">&lt;user&gt;</code> ו-<code dir="ltr">&lt;pc&gt;</code>. <b>שום דבר לא נשלח אוטומטית.</b> אתה מחליט אם לשלוח אותו. היומן עשוי לכלול שמות של משחקים ותוכנות, ולכן כדאי לפתוח ולעיין בו לפני שליחה.</p>
+<h2>מתי LootBox משתמש ברשת</h2>
+<table>
+<tr><th>מתי</th><th>לאן</th><th>מה נשלח</th></tr>
+<tr><td><b>הורדת מודל AI.</b> רק אחרי לחיצה על &quot;הורד ובדוק&quot;. נעצרת כשמשחק פתוח</td><td><code dir="ltr">huggingface.co</code> (HTTPS)</td><td>בקשת קובץ רגילה, עם הכותרת <code dir="ltr">User-Agent: LootBox.AI</code> ו-<code dir="ltr">Range</code> להמשך הורדה. כתובת ה-IP שלך נראית לשרת, כמו בכל הורדה</td></tr>
+<tr><td><b>הורדת PresentMon.</b> הקוד קיים (<code dir="ltr">fpssetup.py</code>), אבל בגרסה הזו אף כפתור או פקודה לא קוראים לו. PresentMon מצורף לחבילה, ולכן אין הורדה</td><td><code dir="ltr">api.github.com</code>, <code dir="ltr">github.com</code> ו-<code dir="ltr">objects.githubusercontent.com</code></td><td>אם תופעל בעתיד: בקשה לגרסה האחרונה והורדת הקובץ, ובדיקת חתימה דיגיטלית של Intel</td></tr>
+<tr><td><b>בדיקת עדכון.</b> אוטומטית בכל פתיחה של החלון, ולכל היותר פעם ב-30 דקות. אפשר גם ללחוץ &quot;בדוק עכשיו&quot;. כבויה אם אין כתובת עדכון</td><td>הכתובת ש-LootBox הוגדר איתה (<code dir="ltr">update.feed</code> או הקובץ <code dir="ltr">update-feed.txt</code>). רק HTTPS, או תיקייה מקומית</td><td>בקשה לקובץ <code dir="ltr">update.json</code> עם <code dir="ltr">User-Agent: LootBox.AI</code>. לא נשלחים מזהה, גרסה או פרטי מחשב. השרת כן רואה את ה-IP</td></tr>
+<tr><td><b>הורדת עדכון.</b> רק אחרי &quot;עדכן עכשיו&quot;</td><td>אותה כתובת</td><td>בקשה לקובץ ההתקנה. הוא נבדק לפי גודל ו-SHA-256 לפני שמריצים אותו</td></tr>
+<tr><td><b>צ&#x27;אט Claude.</b> רק אם חיברת מפתח API משלך בלשונית AI בכפתור &quot;חבר&quot;</td><td><code dir="ltr">api.anthropic.com</code></td><td>כל הודעה שאתה כותב, השיחה עד כה, סיכום של הגדרות LootBox, ותוצאות של פקודות שהצ&#x27;אט מריץ. אותו דבר נשלח לבדיקת המפתח (בקשת רשימת מודלים, בלי הודעה)</td></tr>
+<tr><td><b>בדיקת פינג.</b> כל עוד החלון פתוח או משחק רץ, פעם בשנייה</td><td>הנתב שלך, ו-<code dir="ltr">1.1.1.1</code> (Cloudflare)</td><td>חבילת ICMP ריקה עם הטקסט <code dir="ltr">LootBox.AI ping</code>. אין תוכן אישי. הכתובת שלך נראית ל-1.1.1.1</td></tr>
+</table>
+<h3>חשוב לדעת על Claude</h3>
+<ul>
+<li>בלי מפתח, שום דבר לא נשלח ל-Anthropic. המודל המקומי עונה במחשב.</li>
+<li>אם יש מפתח שמור, <b>הוא קודם למודל המקומי</b>, וכל הודעה בצ&#x27;אט נשלחת ל-Anthropic. לחץ &quot;נתק&quot; כדי לחזור למודל המקומי.</li>
+<li>הקוד קורא גם את משתנה הסביבה <code dir="ltr">ANTHROPIC_API_KEY</code> אם הוא מוגדר ב-Windows. אם הוא מוגדר אצלך, הצ&#x27;אט ישתמש בו.</li>
+<li>ההודעות לא נשלחות למוכר של LootBox. הן עוברות ישירות ל-Anthropic, ותנאי הפרטיות שלהם חלים עליהן.</li>
+<li>אל תכתוב בצ&#x27;אט סיסמאות או מידע אישי כשמחובר Claude.</li>
+<li>יש בקוד אפשרות לשרת ביניים (relay), אבל היא כבויה, והיא לא מצורפת לחבילה.</li>
+</ul>
+<h3>חיבורים שנשארים במחשב</h3>
+<p>אלה לא יוצאים לאינטרנט: המודל המקומי רץ על <code dir="ltr">127.0.0.1</code> עם מפתח אקראי; Razer Chroma על <code dir="ltr">localhost:54235</code>; OpenRGB על <code dir="ltr">127.0.0.1</code> אם הוא פתוח.</p>
+<h3>מה LootBox לא עושה</h3>
+<ul>
+<li>לא שולח מדדים, FPS, יומנים או רשימת תוכנות לשרת כלשהו.</li>
+<li>לא משתמש ב-winget ולא מתקין תוכנות אחרות.</li>
+<li>לא מוריד דבר בלי לחיצה שלך, חוץ מבדיקת העדכון שמורידה קובץ קטן.</li>
+</ul>
+<h2>שינויים שנשארים במחשב אחרי הסגירה</h2>
+<ul>
+<li><b>קיצור בתיקיית ההפעלה של Windows</b> בשם <code dir="ltr">LootBox.AI Lighting</code>. המתקין יוצר אותו לכל המשתמשים. הוא מפעיל בכניסה למחשב תהליך קטן שמחזיר את תאורת המקלדת. ההסרה מוחקת אותו.</li>
+<li><b>משימה מתוזמנת</b> <code dir="ltr">LootBoxAI-Lighting</code>. המתקין יוצר אותה לכל המשתמשים, והיא מפעילה את אותו תהליך מיד בכניסה למחשב, בלי הרשאות מנהל. ההסרה מוחקת אותה.</li>
+<li><b>משימה מתוזמנת</b> <code dir="ltr">LootBoxAI-Autostart</code>. נוצרת רק אם הפעלת הפעלה אוטומטית בשורת הפקודה (<code dir="ltr">--autostart on</code>). ההסרה מוחקת אותה.</li>
+<li>פעולות קבועות שסומנו כך, כמו כיבוי תוכנות הפעלה. אפשר להפעיל אותן מחדש במנהל המשימות, בלשונית &quot;אפליקציות הפעלה&quot;.</li>
+</ul>
+<h2>איך מוחקים הכול</h2>
+<ol>
+<li>סגור את LootBox.AI ולחץ &quot;עצירה&quot; כדי שהכול יחזור.</li>
+<li>אם חיברת Claude: בלשונית AI לחץ &quot;נתק&quot;. זה מוחק את <code dir="ltr">claude.key</code>.</li>
+<li>הסר את התוכנה: הגדרות Windows ← אפליקציות ← LootBox.AI ← הסרה.</li>
+<li>מחק ידנית את התיקיות שנשארות (ההסרה משאירה אותן בכוונה):<br><code dir="ltr">%ProgramData%\LootBoxAI</code><br><code dir="ltr">%APPDATA%\LootBox.AI</code><br><code dir="ltr">%LOCALAPPDATA%\LootBox.AI</code></li>
+<li>מחק דוחות בעיה ששמרת בשולחן העבודה (<code dir="ltr">LootBox-report-*.zip</code>).</li>
+</ol>
+<p>כדי למחוק רק שיחה: בלשונית AI לחץ &quot;מחק שיחה&quot;.</p>
+<h2>ילדים</h2>
+<p>מגיל 13. לקנייה צריך להיות בן 18, או לקבל אישור מהורה</p>
+<h2>שינויים במסמך</h2>
+<p>20/12/2026</p>
+<h2>יצירת קשר</h2>
+<p>פרטי המוכר יפורסמו לפני תחילת המכירה</p></section><section id="trouble"><h1>פתרון תקלות</h1>
+<p>עשר בעיות שמשתמש חדש פוגש הכי הרבה. שמות הכפתורים הם כפי שהם מופיעים באפליקציה.</p>
+<p>המסמכים האלה נפתחים בלשונית <b>בית</b>, בכפתור <b>עזרה ופרטיות</b>. הלשוניות בצד: <b>בית</b>, <b>ציוד ותאורה</b>, <b>AI</b>, <b>משחקים</b>, <b>המחשב שלי</b>.</p>
+<p>אם שום דבר לא עוזר: בלשונית <b>בית</b> לחץ <b>שלח דוח בעיה</b>. נוצר קובץ ZIP בשולחן העבודה. שלח אותו ל-yonatan.shlomi2013@gmail.com. שום דבר לא נשלח לבד.</p>
+<h2>1. אנטי-וירוס או SmartScreen מזהירים</h2>
+<ul>
+<li>אזהרה לא אומרת שהקובץ מסוכן, וגם לא שהוא בטוח.</li>
+<li>ודא שהורדת מהמקום הרשמי: הכתובת שתפורסם באתר הזה.</li>
+<li>בדוק שה-SHA-256 זהה לערך שבאתר. אם לא, אל תפעיל.</li>
+<li>אל תכבה את האנטי-וירוס.</li>
+<li>הקובץ לא חתום דיגיטלית כרגע. ההסבר המלא ב-<code dir="ltr">docs\antivirus.md</code>.</li>
+</ul>
+<h2>2. לא אישרתי את בקשת מנהל המערכת</h2>
+<ul>
+<li>החלון רץ בלי הרשאות מנהל. רק העוזר שמבצע שינויים מבקש אותן.</li>
+<li>בלי אישור LootBox מודד ומסביר, אבל לא משנה עדיפויות או תוכנית חשמל.</li>
+<li>לחץ <b>הפעלה</b> ובחלון של Windows בחר &quot;כן&quot;.</li>
+<li>אם הבקשה נעלמה: <b>עצירה</b> ואז <b>הפעלה</b> שוב.</li>
+</ul>
+<h2>3. לא מוצג FPS</h2>
+<ul>
+<li>FPS מוצג רק כשמשחק רץ, ורק אם יש מקור מדידה.</li>
+<li>המקור המצורף הוא Intel PresentMon, בקובץ <code dir="ltr">tools\PresentMon.exe</code>.</li>
+<li>לחץ <b>בדיקת מצב</b> ב<b>בית</b>. אם כתוב &quot;אין מקור FPS&quot;, הקובץ חסר.</li>
+<li>ייתכן שהאנטי-וירוס הסגיר או מחק אותו. בדוק את ההיסטוריה שלו.</li>
+<li>חלופה: התקן MSI Afterburner (כולל RivaTuner).</li>
+<li>בלשונית <b>משחקים</b> לחץ <b>הוסף משחק</b> ובחר את קובץ ה-exe, אם המשחק לא מזוהה.</li>
+<li>בלשונית <b>המחשב שלי</b> לחץ <b>בדוק את המחשב</b>.</li>
+</ul>
+<h2>4. המקלדת או העכבר לא מזוהים</h2>
+<ul>
+<li>בלשונית <b>ציוד ותאורה</b> לחץ <b>סרוק מחשב</b>.</li>
+<li>נבדקו בפועל רק ROCCAT Pyro ו-Razer DeathAdder Essential. השאר לא נבדקו במכשיר: <code dir="ltr">docs\compatibility.md</code>.</li>
+<li>נסה לסגור תוכנת יצרן (Synapse, Swarm) ולסרוק שוב.</li>
+<li>התאורה לא נשמרת אחרי סגירה? אל תמחק את הקיצור <code dir="ltr">LootBox.AI Lighting</code> מתיקיית ההפעלה של Windows.</li>
+</ul>
+<h2>5. מודל ה-AI לא יורד</h2>
+<ul>
+<li>ההורדה מתחילה רק אחרי <b>הורד ובדוק</b>, בלשונית <b>AI</b>.</li>
+<li>היא מחכה כל עוד משחק פתוח.</li>
+<li>&quot;ההורדה נעצרה&quot;: בדוק אינטרנט ולחץ שוב. היא ממשיכה מאיפה שעצרה.</li>
+<li>&quot;אין מספיק מקום&quot;: צריך מקום פנוי כגודל המודל ועוד 1GB.</li>
+<li>&quot;הקובץ לא היה הרשמי&quot;: הוא נמחק. נסה שוב.</li>
+<li>בלי מודל LootBox עונה לפי החוקים שלו.</li>
+</ul>
+<h2>6. איך מבטלים את כל השינויים</h2>
+<ul>
+<li>לחץ <b>שחזור הגדרות</b> ב<b>בית</b>, או Ctrl+Alt+F11.</li>
+<li>לחץ <b>עצירה</b>. העוזר מחזיר מה ששינה.</li>
+<li>פעולות קבועות, כמו כיבוי תוכנות הפעלה, חוזרות רק ידנית: מנהל המשימות ← אפליקציות הפעלה.</li>
+<li><b>בדיקת מצב</b> מראה אם נשארו שינויים שממתינים לשחזור.</li>
+<li>למשחק אחד בלי התערבות: <b>שחק בלי עזרה</b>.</li>
+</ul>
+<h2>7. עדכון לא מופיע או לא עובד</h2>
+<ul>
+<li>ב<b>בית</b>, תחת &quot;עדכוני תוכנה&quot;, לחץ <b>בדוק עכשיו</b>.</li>
+<li>אם כתוב שהעדכון כבוי, אין כתובת עדכון. הורד גרסה חדשה מ-הכתובת שתפורסם באתר הזה.</li>
+<li>כשיש גרסה חדשה לחץ <b>עדכן עכשיו</b>. LootBox ייסגר ויפתח מחדש.</li>
+<li>אם משחק פתוח, העדכון מחכה.</li>
+<li>&quot;המתקין לא תאם&quot;: הוא נמחק כי לא עבר בדיקה. אל תפעיל אותו ידנית.</li>
+</ul>
+<h2>8. הצ&#x27;אט לא מבין אותי</h2>
+<ul>
+<li>כתוב משפט קצר ופשוט.</li>
+<li>אם הצ&#x27;אט לא בטוח, הוא לא עושה כלום ומציג כפתורים. לחץ על מה שהתכוונת אליו.</li>
+<li>אם חיברת מפתח Claude, ההודעות נשלחות ל-Anthropic. לחץ <b>נתק</b> כדי לחזור למודל המקומי.</li>
+<li>למחיקת שיחה: <b>מחק שיחה</b>.</li>
+</ul>
+<h2>9. המקלדת מתעכבת במשחק</h2>
+<ul>
+<li>לחץ <b>עצירה</b> ובדוק אם זה נעלם.</li>
+<li>לחץ <b>בדיקת מצב</b>. היא מתקנת שירותים מוקפאים ועדיפות משחק גבוהה מדי.</li>
+<li>אם זה חוזר, לחץ <b>שלח דוח בעיה</b> וכתוב איזה משחק רץ.</li>
+</ul>
+<h2>10. הסרה ומחיקת נתונים</h2>
+<ul>
+<li>הסרה: הגדרות Windows ← אפליקציות ← LootBox.AI.</li>
+<li>ההסרה משאירה בכוונה הגדרות, שיחות ומודלים. למחיקה מלאה: הסעיף &quot;איך מוחקים הכול&quot; ב-<code dir="ltr">docs\privacy.md</code>.</li>
+</ul></section></main></body></html>
