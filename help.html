@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LootBox.AI - עזרה</title><style>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1526"><title>LootBox.AI - עזרה</title><style>
 :root{color-scheme:dark}
 body{background:#07111f;color:#dbe7f5;font:17px/1.65 "Segoe UI",Arial,sans-serif;margin:0}
 main{max-width:820px;margin:auto;padding:32px 22px 90px}
@@ -10,26 +10,105 @@ table{display:block;overflow-x:auto;border-collapse:collapse;margin:14px 0;font-
 td,th{border:1px solid #24476f;padding:8px 10px;text-align:start;vertical-align:top}
 blockquote{border-inline-start:3px solid #1e88ff;margin:14px 0;padding:2px 16px;color:#a9bdd6}
 section{border-top:1px solid #1b3554} section:first-of-type{border:0}
-</style></head><body><main><nav><a href="index.html">חזרה לדף הראשי</a><a href="#av">אנטי-וירוס והתרעות</a><a href="#privacy">פרטיות</a><a href="#trouble">פתרון תקלות</a></nav><section id="av"><h1>LootBox.AI והאנטי‑וירוס</h1>
+:root{--bg:#0a1526;--bar:#0f1b2d;--card:#0c1a2d;--hover:#12263e;--soft:#0e3457;--line:#1b3a56;--well:#081221;--text:#f3f8fd;--dim:#a3b6ca;--accent:#57d3f7;--fill:#1f90ff}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);overflow-wrap:break-word}
+main{max-width:1100px;padding:0 18px 90px}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,.table:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:9;pointer-events:none;
+  background:linear-gradient(to left,var(--fill),var(--accent));transform:scaleX(0);transform-origin:right}
+nav{position:sticky;top:0;z-index:5;gap:8px;margin:0 -18px 18px;padding:12px 18px;background:var(--bg);
+  border-bottom:1px solid var(--line)}
+nav a{position:relative;isolation:isolate;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:6px 14px;color:var(--text);font-size:15px}
+nav a::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:10px;background:var(--soft);
+  border:1px solid var(--accent);opacity:0;transform:scale(.9);transition:opacity .25s,transform .25s}
+nav a:hover::before{opacity:.55;transform:none}
+nav a[aria-current]::before{opacity:1;transform:none}
+nav a[aria-current]{color:var(--accent)}
+nav a.back{color:var(--accent)}
+nav a.brand{direction:ltr;font-weight:700}
+nav a.brand b{color:var(--accent)}
+@media (max-width:479px){nav a.brand{display:none}}
+section,section:first-of-type{border:0;scroll-margin-top:118px}
+section+section{margin-top:56px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.25;margin:14px 0 8px}
+h1::after{content:"";display:block;width:64px;height:3px;margin-top:10px;border-radius:2px;
+  background:linear-gradient(to left,var(--fill),var(--accent))}
+h2{font-size:21px;line-height:1.35;margin:0 0 8px}
+h3{color:var(--accent)}
+.card{position:relative;isolation:isolate;overflow:hidden;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:20px 22px;margin:14px 0}
+.card>:last-child{margin-bottom:0}
+.card::before{content:"";position:absolute;top:0;left:0;width:440px;height:440px;margin:-220px 0 0 -220px;
+  z-index:-1;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s;
+  background:radial-gradient(closest-side,rgba(31,144,255,.16),transparent);
+  transform:translate3d(var(--x,0),var(--y,0),0)}
+ul,ol{padding-inline-start:24px}
+li{margin-bottom:4px}
+li::marker{color:var(--accent)}
+code{background:var(--well);border:1px solid var(--line)}
+a.url{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px}
+table{display:table;width:100%;min-width:420px;margin:0;border-collapse:collapse;overflow:visible}
+td,th{border:0;border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}
+tr:first-child>*{border-top:0;background:var(--soft)}
+tr>:first-child{border-inline-start:0}
+blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
+/* A phone has no width for columns: every row is a small block, each value
+   under the name of its column. */
+@media (max-width:599px){
+  .card{padding:16px 14px}
+  table,tbody,tr,td{display:block;min-width:0}
+  tr:first-child{display:none}
+  tr{padding:10px 12px;border-top:1px solid var(--line)}
+  tr:nth-child(2){border-top:0}
+  td{border:0!important;padding:2px 0}
+  td[data-label]::before{content:attr(data-label);display:block;font-size:13px;font-weight:600;color:var(--accent)}
+  td:first-child{font-weight:600}
+  nav{gap:6px;padding:10px}
+  nav{margin-inline:-18px}
+  nav a{font-size:14px;padding:6px 10px}
+}
+@media (max-width:959px){section,section:first-of-type{scroll-margin-top:var(--bar-h,150px)}}
+.card,section>h1{transition:opacity .5s ease-out,transform .5s cubic-bezier(.2,.7,.2,1)}
+.wait{opacity:0;transform:translateY(18px)}
+@media (hover:hover){.card:hover::before{opacity:1}}
+@media (min-width:960px){
+  main{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:36px;align-items:start;padding-top:24px}
+  nav{grid-column:1;grid-row:1 / span 4;flex-direction:column;top:24px;margin:0;padding:0;border:0}
+  section{grid-column:2;scroll-margin-top:20px}
+  nav a.back{margin-bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+  .wait{opacity:1;transform:none}
+  .card::before{display:none}
+}
+@media print{.wait{opacity:1;transform:none}.progress,nav{display:none}}
+</style></head><body><div class="progress" aria-hidden="true"></div><main><nav><a class="brand" href="index.html">LootBox<b>.AI</b></a><a class="back" href="index.html">חזרה לדף הראשי</a><a href="#av">אנטי-וירוס והתרעות</a><a href="#privacy">פרטיות</a><a href="#trouble">פתרון תקלות</a><a href="#terms">תנאי שימוש</a></nav><section id="av"><h1>LootBox.AI והאנטי‑וירוס</h1>
 <p>אזהרת אבטחה אינה מוכיחה שקובץ זדוני, אבל גם אין להתעלם ממנה. LootBox.AI מבקש הרשאות מנהל ומשנה הגדרות מערכת, ולכן תוכנות אבטחה עשויות לבדוק או לחסום אותו. המסמך הזה מתאר את ההתנהגות, המגבלות, ואיך לבדוק חבילה לפני שמפעילים אותה.</p>
-<h2>למה בכלל מופיעה אזהרה?</h2>
-<p>אנטי‑וירוס לא בודק רק &quot;מי כתב את הקובץ&quot;, אלא גם <b>מה הקובץ עושה</b>. LootBox.AI עושה כמה דברים שגם תוכנות זדוניות עושות — אבל אצלנו הם גלויים, מוגבלים וניתנים לביטול:</p>
-<table>
+<div class="card"><h2>למה בכלל מופיעה אזהרה?</h2>
+<p>אנטי‑וירוס לא בודק רק &quot;מי כתב את הקובץ&quot;, אלא גם <b>מה הקובץ עושה</b>. LootBox.AI עושה כמה דברים שגם תוכנות זדוניות עושות — אבל אצלנו הם גלויים, מוגבלים, ורובם ניתנים לביטול:</p>
+<div class="table" tabindex="0"><table>
 <tr><th>מה האפליקציה עושה</th><th>למה זה נראה חשוד</th><th>מה חשוב לדעת</th></tr>
-<tr><td>רצה עם הרשאות מנהל</td><td>תוכנה זדונית רוצה הרשאות גבוהות</td><td>מבקשת אישור UAC גלוי; בלי זה אי אפשר לשנות עדיפויות ותוכניות חשמל</td></tr>
-<tr><td>מקפיאה תהליכים של תוכנות אחרות</td><td>כך גם תוכנות כופר פוגעות בתהליכים</td><td>פעולות רבות מתועדות וניתנות לשחזור. יש גם פעולות מכוונות שנשארות, כמו השבתת תוכנות הפעלה, והן מדווחות בנפרד</td></tr>
-<tr><td>משנה עדיפות תהליכים</td><td>רגיל בכלי האצה, ובכלים זדוניים</td><td>רק מעלה את עדיפות המשחק, במידה מבוקרת</td></tr>
-<tr><td>קולטת מקשים גלובליים (F9/F10)</td><td>דומה ל‑keylogger</td><td>רק מאזינה למקשים ספציפיים שהגדרת; לא שומרת ולא שולחת הקשות</td></tr>
-<tr><td>משנה DPI של העכבר דרך HID</td><td>גישה ישירה לחומרה</td><td>רק לעכבר שלך, לבקשתך, עם שחזור ל‑DPI המקורי</td></tr>
-<tr><td>משנה את ה‑registry ותוכנית החשמל</td><td>שינוי מערכת</td><td>פעולות הפיכות נשמרות ביומן; בדוק את היומן ואת מסך החוקים כדי לראות מה השתנה</td></tr>
-<tr><td>משנה ערך אחד ב‑HKLM (עדיפות לחלון הקדמי)</td><td>כתיבה להגדרות המערכת, לא רק של המשתמש</td><td>זה הערך היחיד ב‑HKLM שהאפליקציה מורשית לכתוב אליו, לפי נתיב ושם מדויקים; כל ערך אחר נדחה בקוד. הערך הקודם נשמר ומוחזר כשהמשחק נגמר</td></tr>
-<tr><td>מקריאה הודעות בקול דרך PowerShell</td><td>PowerShell מוסתר שטוען קוד הוא הסימן המובהק של תוכנה זדונית</td><td>משתמשת בקול המובנה של Windows (SAPI) בלבד, בלי <code dir="ltr">Add-Type</code> (שמהדר DLL ל‑%TEMP%) ובלי פענוח base64. הטקסט עובר כנתון רגיל, לא כקוד</td></tr>
-<tr><td>כוללת את סביבת Python הרשמית</td><td>קובצי Python הם קובצי הרצה וספריות חיצוניות</td><td>המתקין כולל את סביבת Python החתומה של Python Software Foundation; הוא לא משנה התקנת Python אחרת במחשב</td></tr>
-<tr><td>יוצרת בהתקנה משימה מתוזמנת לתאורה (<code dir="ltr">LootBoxAI-Lighting</code>)</td><td>גם תוכנות זדוניות עולות לבד עם המחשב</td><td>רצה <b>בלי</b> הרשאות מנהל, ורק מחזירה את תאורת המקלדת בכניסה למחשב. ההסרה מוחקת אותה</td></tr>
-<tr><td>יוצרת משימה מתוזמנת להפעלה אוטומטית של העוזר, עם הרשאות מנהל</td><td>&quot;משימה מתוזמנת עם הרשאות גבוהות&quot; היא דרך נפוצה של תוכנה זדונית להישאר במחשב</td><td>נוצרת <b>רק</b> אם ביקשת, בשם המשתמש שלך, ורק בכניסה שלך למחשב. המשימה מפעילה את <code dir="ltr">pythonw.exe</code> ישירות — בלי מעטפת <code dir="ltr">cmd</code>, בלי להסתיר את המשימה, ובלי שירות או דרייבר. &quot;בטל הפעלה אוטומטית&quot; מוחק אותה לגמרי</td></tr>
-</table>
+<tr><td data-label="מה האפליקציה עושה">רצה עם הרשאות מנהל</td><td data-label="למה זה נראה חשוד">תוכנה זדונית רוצה הרשאות גבוהות</td><td data-label="מה חשוב לדעת">מבקשת אישור UAC גלוי; בלי זה אי אפשר לשנות עדיפויות ותוכניות חשמל</td></tr>
+<tr><td data-label="מה האפליקציה עושה">מקפיאה תהליכים של תוכנות אחרות</td><td data-label="למה זה נראה חשוד">כך גם תוכנות כופר פוגעות בתהליכים</td><td data-label="מה חשוב לדעת">פעולות רבות מתועדות וניתנות לשחזור. יש גם פעולות מכוונות שנשארות, כמו השבתת תוכנות הפעלה, והן מדווחות בנפרד</td></tr>
+<tr><td data-label="מה האפליקציה עושה">משנה עדיפות תהליכים</td><td data-label="למה זה נראה חשוד">רגיל בכלי האצה, ובכלים זדוניים</td><td data-label="מה חשוב לדעת">מעלה את עדיפות המשחק במידה מוגבלת, ויכולה להוריד עדיפות של תוכנות רקע</td></tr>
+<tr><td data-label="מה האפליקציה עושה">קולטת מקשים גלובליים (F9/F10)</td><td data-label="למה זה נראה חשוד">דומה ל‑keylogger</td><td data-label="מה חשוב לדעת">בדרך כלל מאזינה רק לקיצורים שהוגדרו. באפקט תאורה שמגיב ללחיצה היא מקבלת כל לחיצת מקש, ושומרת בזיכרון רק איזו נורה להדליק, לשתי שניות. שום מקש לא נכתב לקובץ ולא נשלח</td></tr>
+<tr><td data-label="מה האפליקציה עושה">משנה DPI של העכבר דרך HID</td><td data-label="למה זה נראה חשוד">גישה ישירה לחומרה</td><td data-label="מה חשוב לדעת">רק לעכבר שלך, לבקשתך, עם שחזור ל‑DPI המקורי</td></tr>
+<tr><td data-label="מה האפליקציה עושה">משנה את ה‑registry ותוכנית החשמל</td><td data-label="למה זה נראה חשוד">שינוי מערכת</td><td data-label="מה חשוב לדעת">פעולות הפיכות נשמרות ביומן; בדוק את היומן ואת מסך החוקים כדי לראות מה השתנה</td></tr>
+<tr><td data-label="מה האפליקציה עושה">משנה ערך אחד ב‑HKLM (עדיפות לחלון הקדמי)</td><td data-label="למה זה נראה חשוד">כתיבה להגדרות המערכת, לא רק של המשתמש</td><td data-label="מה חשוב לדעת">זה הערך היחיד ב‑HKLM שהאפליקציה כותבת ישירות, לפי נתיב ושם מדויקים. הערך הקודם נשמר ומוחזר כשהמשחק נגמר. בנוסף, אם ביקשת לתקן נדידת Wi-Fi, Windows משנה הגדרה של מתאם הרשת, והיא נשארת</td></tr>
+<tr><td data-label="מה האפליקציה עושה">עורכת את קובץ ההגדרות של Fortnite כשהמשחק סגור</td><td data-label="למה זה נראה חשוד">שינוי קובץ של תוכנה אחרת</td><td data-label="מה חשוב לדעת">מגבלת FPS, מצב מסך, VSync, האצת עכבר ואיכות גרפית. השינוי נשאר עד שמחזירים אותו במשחק</td></tr>
+<tr><td data-label="מה האפליקציה עושה">מקריאה הודעות בקול דרך PowerShell</td><td data-label="למה זה נראה חשוד">PowerShell מוסתר שטוען קוד הוא הסימן המובהק של תוכנה זדונית</td><td data-label="מה חשוב לדעת">משתמשת בקול המובנה של Windows (SAPI) בלבד, בלי <code dir="ltr">Add-Type</code> (שמהדר DLL ל‑%TEMP%) ובלי פענוח base64. הטקסט עובר כנתון רגיל, לא כקוד</td></tr>
+<tr><td data-label="מה האפליקציה עושה">כוללת את סביבת Python הרשמית</td><td data-label="למה זה נראה חשוד">קובצי Python הם קובצי הרצה וספריות חיצוניות</td><td data-label="מה חשוב לדעת">המתקין כולל את סביבת Python החתומה של Python Software Foundation; הוא לא משנה התקנת Python אחרת במחשב</td></tr>
+<tr><td data-label="מה האפליקציה עושה">יוצרת בהתקנה משימה מתוזמנת לתאורה (<code dir="ltr">LootBoxAI-Lighting</code>)</td><td data-label="למה זה נראה חשוד">גם תוכנות זדוניות עולות לבד עם המחשב</td><td data-label="מה חשוב לדעת">רצה <b>בלי</b> הרשאות מנהל, ורק מחזירה את תאורת המקלדת בכניסה למחשב. ההסרה מוחקת אותה</td></tr>
+<tr><td data-label="מה האפליקציה עושה">יוצרת משימה מתוזמנת להפעלה אוטומטית של העוזר, עם הרשאות מנהל</td><td data-label="למה זה נראה חשוד">&quot;משימה מתוזמנת עם הרשאות גבוהות&quot; היא דרך נפוצה של תוכנה זדונית להישאר במחשב</td><td data-label="מה חשוב לדעת">נוצרת <b>רק</b> אם ביקשת, בשם המשתמש שלך, ורק בכניסה שלך למחשב. המשימה מפעילה את <code dir="ltr">pythonw.exe</code> ישירות — בלי מעטפת <code dir="ltr">cmd</code>, בלי להסתיר את המשימה, ובלי שירות או דרייבר. &quot;בטל הפעלה אוטומטית&quot; מוחק אותה לגמרי</td></tr>
+</table></div>
 <p><b>נקודה חשובה:</b> החבילה כוללת קוד Python קריא. אפשר לעיין בו, אך קריאות הקוד כשלעצמה אינה הוכחה לבטיחות. קרא את <code dir="ltr">SECURITY.md</code> ואת מקור החבילה לפני הפעלה.</p>
-<h2>פרטיות, רשת ושחזור</h2>
+</div><div class="card"><h2>פרטיות, רשת ושחזור</h2>
 <ul>
 <li><b>אין טלמטריה.</b> ההגדרות, הלוג והמודל המקומי נשמרים במחשב.</li>
 <li><b>יש פעולות רשת.</b> הורדת מודל AI (huggingface.co) לפי לחיצה, בדיקת עדכון בכל פתיחה אם הוגדרה כתובת עדכון, ופינג (ICMP) לנתב ול-1.1.1.1 בזמן שהחלון פתוח. פירוט מלא: <code dir="ltr">docs/פרטיות.md</code>. אם מפעילים Claude, ההודעות נשלחות ל-Anthropic. אל תפעיל Claude אם אינך רוצה לשלוח את תוכן השיחה לשירות חיצוני.</li>
@@ -38,7 +117,7 @@ section{border-top:1px solid #1b3554} section:first-of-type{border:0}
 <li><b>מוותרת על ההרשאה המסוכנת.</b> מיד עם ההפעלה היא מסירה מעצמה את ההרשאה (SeDebugPrivilege) שמאפשרת לגעת בתהליכי מערכת. אחרי זה הקרנל עצמו חוסם גישה כזו — לא רק בדיקה בקוד.</li>
 <li><b>לא נוגעת בתהליכים מוגנים.</b> שירותי המערכת, המשחק עצמו וכלי המדידה מוגנים מפני הקפאה.</li>
 </ul>
-<h2>מה לעשות אם Windows מציג אזהרה</h2>
+</div><div class="card"><h2>מה לעשות אם Windows מציג אזהרה</h2>
 <h3>SmartScreen (&quot;Windows protected your PC&quot;)</h3>
 <p>ייתכן ש-Windows לא מכיר את המפרסם או את הקובץ. זה לא קובע אם הקובץ בטוח או מסוכן.</p>
 <ol>
@@ -66,11 +145,11 @@ section{border-top:1px solid #1b3554} section:first-of-type{border:0}
 <ul>
 <li><b><code dir="ltr">IDP.Generic</code>:</b> זהו שם זיהוי כללי; אי אפשר להסיק ממנו לבדו אם הקובץ בטוח.</li>
 <li><b>מה לעשות:</b> בדוק את מקור הקובץ ואת ה-hash, ועיין בפרטי החסימה. אל תשחזר או תוסיף חריג אם אינך בטוח.</li>
-<li><b>דיווח על זיהוי שגוי ל-Norton:</b> ב-https://submit.norton.com, עם הטקסט באנגלית שבהמשך.</li>
+<li><b>דיווח על זיהוי שגוי ל-Norton:</b> ב-<a class="url" dir="ltr" href="https://submit.norton.com">https://submit.norton.com</a>, עם הטקסט באנגלית שבהמשך.</li>
 </ul>
-<h2>דיווח על זיהוי שגוי (False Positive)</h2>
+</div><div class="card"><h2>דיווח על זיהוי שגוי (False Positive)</h2>
 <p>אם בדקת את הקובץ וספק האבטחה עדיין מסמן אותו, אפשר לשלוח את הקובץ לבדיקה אצל היצרן. אל תצהיר שהוא בטוח אם לא בדקת את התנהגותו. הטקסט הבא הוא טיוטה שצריך להתאים למה שקורה בפועל:</p>
-<p><b>Microsoft Defender:</b> https://www.microsoft.com/wdsi/filesubmission</p>
+<p><b>Microsoft Defender:</b> <a class="url" dir="ltr" href="https://www.microsoft.com/wdsi/filesubmission">https://www.microsoft.com/wdsi/filesubmission</a></p>
 <p>(Submit as *Software developer* → choose *Incorrect detection / false positive*.)</p>
 <p>Suggested description:</p>
 <blockquote>
@@ -82,59 +161,65 @@ section{border-top:1px solid #1b3554} section:first-of-type{border:0}
 <p>PresentMon downloads; Claude chat sends messages to Anthropic when enabled.</p>
 </blockquote>
 <p>התאם את הטקסט אם משהו השתנה באפליקציה.</p>
-<h2>חתימת קוד</h2>
-<p>חתימת קוד מזהה את המפרסם ומאפשרת לבדוק אם קובץ חתום שונה מאז החתימה. היא אינה מבטיחה שכל אנטי-וירוס או SmartScreen יאשרו את הקובץ; מוניטין, תהליך ההפצה וההתנהגות בפועל עדיין משפיעים. עלויות ותנאים משתנים לפי ספק.</p></section><section id="privacy"><h1>פרטיות ב-LootBox.AI</h1>
-<p>המסמך נכתב לפי הקוד של גרסה 2.6.9. הוא מתאר מה נשמר, מה יוצא לרשת, ואיך מוחקים הכול.</p>
+</div><div class="card"><h2>חתימת קוד</h2>
+<p>חתימת קוד מזהה את המפרסם ומאפשרת לבדוק אם קובץ חתום שונה מאז החתימה. היא אינה מבטיחה שכל אנטי-וירוס או SmartScreen יאשרו את הקובץ; מוניטין, תהליך ההפצה וההתנהגות בפועל עדיין משפיעים. עלויות ותנאים משתנים לפי ספק.</p></div></section><section id="privacy"><h1>פרטיות ב-LootBox.AI</h1>
+<p>המסמך נכתב לפי הקוד של גרסה 2.8.2. הוא מתאר מה נשמר, מה יוצא לרשת, ואיך מוחקים הכול.</p>
 <blockquote>
-<p><b>טיוטה.</b> פרטי המוכר יפורסמו לפני תחילת המכירה — עורך דין צריך לעבור על המסמך לפני מכירה.</p>
+<p><b>טיוטה.</b> פרטי המוכר יפורסמו לפני תחילת המכירה. עורך דין צריך לעבור על המסמך לפני מכירה.</p>
 </blockquote>
-<h2>בקצרה</h2>
+<div class="card"><h2>בקצרה</h2>
 <ul>
 <li>אין טלמטריה. LootBox לא שולח למוכר שום מידע על השימוש שלך.</li>
 <li>אין חשבון, אין הרשמה, ואין מזהה שנשלח לשרת של המוכר.</li>
-<li>הנתונים שלך נשמרים במחשב שלך בלבד.</li>
-<li>LootBox מתחבר לרשת רק במקרים שמפורטים כאן.</li>
+<li>ההגדרות, השיחות והתוצאות נשמרות במחשב שלך. הן יוצאות ממנו רק אם חיברת Claude, או אם שלחת דוח בעיה בעצמך.</li>
+<li>LootBox מתחבר לרשת במקרים שמפורטים כאן. חלק מהם קורים לבד: בדיקת עדכון ובדיקת פינג.</li>
 </ul>
-<h2>מה נשמר במחשב ואיפה</h2>
+</div><div class="card"><h2>מה נשמר במחשב ואיפה</h2>
 <h3><code dir="ltr">%ProgramData%\LootBoxAI</code> (לכל המשתמשים במחשב)</h3>
-<table>
+<div class="table" tabindex="0"><table>
 <tr><th>קובץ</th><th>מה יש בו</th></tr>
-<tr><td><code dir="ltr">laws.json</code></td><td>ההגדרות והחוקים שלך</td></tr>
-<tr><td><code dir="ltr">lootbox.log</code></td><td>יומן עבודה. עשוי לכלול שמות של משחקים ותוכנות</td></tr>
-<tr><td><code dir="ltr">session-journal.jsonl</code>, <code dir="ltr">session-history.jsonl</code></td><td>רשימת השינויים שנעשו, כדי שאפשר יהיה לשחזר אותם</td></tr>
-<tr><td><code dir="ltr">results.jsonl</code>, <code dir="ltr">result-feedback.json</code></td><td>תוצאות לפני ואחרי משחק, ותשובות &quot;עזר או לא&quot; שלך</td></tr>
-<tr><td><code dir="ltr">live.json</code></td><td>מדדי FPS בזמן אמת</td></tr>
-<tr><td><code dir="ltr">commands.jsonl</code>, <code dir="ltr">command-results.jsonl</code>, <code dir="ltr">daemon.pid</code></td><td>תקשורת בין החלון לעוזר</td></tr>
-<tr><td><code dir="ltr">update-check.json</code>, תיקיית <code dir="ltr">updates</code></td><td>תוצאת בדיקת העדכון האחרונה, ומתקין שהורד</td></tr>
-</table>
+<tr><td data-label="קובץ"><code dir="ltr">laws.json</code></td><td data-label="מה יש בו">ההגדרות והחוקים שלך</td></tr>
+<tr><td data-label="קובץ"><code dir="ltr">lootbox.log</code></td><td data-label="מה יש בו">יומן עבודה. עשוי לכלול שמות של משחקים ותוכנות</td></tr>
+<tr><td data-label="קובץ"><code dir="ltr">session-journal.jsonl</code>, <code dir="ltr">session-history.jsonl</code></td><td data-label="מה יש בו">רשימת השינויים שנעשו, כדי שאפשר יהיה לשחזר אותם</td></tr>
+<tr><td data-label="קובץ"><code dir="ltr">results.jsonl</code>, <code dir="ltr">result-feedback.json</code></td><td data-label="מה יש בו">תוצאות לפני ואחרי משחק, ותשובות &quot;עזר או לא&quot; שלך</td></tr>
+<tr><td data-label="קובץ"><code dir="ltr">live.json</code></td><td data-label="מה יש בו">מדדי FPS בזמן אמת</td></tr>
+<tr><td data-label="קובץ"><code dir="ltr">commands.jsonl</code>, <code dir="ltr">command-results.jsonl</code>, <code dir="ltr">daemon.pid</code></td><td data-label="מה יש בו">תקשורת בין החלון לעוזר</td></tr>
+<tr><td data-label="קובץ"><code dir="ltr">update-check.json</code>, תיקיית <code dir="ltr">updates</code></td><td data-label="מה יש בו">תוצאת בדיקת העדכון האחרונה, ומתקין שהורד</td></tr>
+</table></div>
 <h3><code dir="ltr">%APPDATA%\LootBox.AI</code> (למשתמש Windows הנוכחי)</h3>
-<table>
+<div class="table" tabindex="0"><table>
 <tr><th>קובץ</th><th>מה יש בו</th></tr>
-<tr><td><code dir="ltr">chat-history.jsonl</code></td><td>השיחות שלך בלשונית AI (עד 1,000 הודעות אחרונות)</td></tr>
-<tr><td><code dir="ltr">learned.json</code></td><td>ניסוחים שאישרת, כדי שהצ&#x27;אט יבין אותך טוב יותר</td></tr>
-<tr><td><code dir="ltr">unknown.jsonl</code></td><td>משפטים שהצ&#x27;אט לא הבין</td></tr>
-<tr><td><code dir="ltr">inventory.json</code></td><td>רשימת התוכנות המותקנות והמפרט של המחשב, מהסריקה הראשונה</td></tr>
-<tr><td><code dir="ltr">claude.key</code></td><td>מפתח Claude שלך, מוצפן ב-DPAPI. רק אם חיברת מפתח</td></tr>
-<tr><td><code dir="ltr">claude.json</code></td><td>מזהה אקראי של ההתקנה. הוא לא נשלח כשמשתמשים במפתח שלך</td></tr>
-</table>
+<tr><td data-label="קובץ"><code dir="ltr">chat-history.jsonl</code></td><td data-label="מה יש בו">השיחות שלך בלשונית AI (עד 1,000 הודעות אחרונות)</td></tr>
+<tr><td data-label="קובץ"><code dir="ltr">learned.json</code></td><td data-label="מה יש בו">ניסוחים שאישרת, כדי שהצ&#x27;אט יבין אותך טוב יותר</td></tr>
+<tr><td data-label="קובץ"><code dir="ltr">unknown.jsonl</code></td><td data-label="מה יש בו">משפטים שהצ&#x27;אט לא הבין</td></tr>
+<tr><td data-label="קובץ"><code dir="ltr">inventory.json</code></td><td data-label="מה יש בו">רשימת התוכנות המותקנות והמפרט של המחשב, מהסריקה הראשונה</td></tr>
+<tr><td data-label="קובץ"><code dir="ltr">claude.key</code></td><td data-label="מה יש בו">מפתח Claude שלך, מוצפן ב-DPAPI. רק אם חיברת מפתח</td></tr>
+<tr><td data-label="קובץ"><code dir="ltr">claude.json</code></td><td data-label="מה יש בו">מזהה אקראי של ההתקנה. הוא לא נשלח כשמשתמשים במפתח שלך</td></tr>
+</table></div>
 <h3><code dir="ltr">%LOCALAPPDATA%\LootBox.AI\ai\models</code></h3>
 <p>מודלי ה-AI שהורדת. גודל כל מודל מופיע על הכפתור לפני ההורדה.</p>
 <h3>בתיקיית ההתקנה</h3>
 <ul>
 <li><code dir="ltr">tools\PresentMon.exe</code> (כלי מדידת FPS שמצורף).</li>
 </ul>
+<h3>מקשים שאתה לוחץ</h3>
+<ul>
+<li>באפקטי תאורה שמגיבים ללחיצה, כמו &quot;אדוות בלחיצה&quot; ו&quot;קשת בלחיצה&quot;, LootBox מקבל מ-Windows כל לחיצת מקש, כדי לדעת איזו נורה להדליק.</li>
+<li>הוא שומר בזיכרון את מספר הנורה והזמן לשתי שניות, ואז מוחק. שום מקש לא נכתב לקובץ ולא נשלח.</li>
+<li>באפקטים אחרים זה כבוי. שם LootBox מאזין רק לקיצורים שלו, כמו F9 ו-F10.</li>
+</ul>
 <h3>דוח בעיה</h3>
 <p>כפתור &quot;שלח דוח בעיה&quot; יוצר קובץ ZIP בשולחן העבודה. הוא כולל פרטי מחשב, את ההגדרות, בדיקת רשת של 8 שניות וסוף היומן. שם המשתמש ושם המחשב מוחלפים ב-<code dir="ltr">&lt;user&gt;</code> ו-<code dir="ltr">&lt;pc&gt;</code>. <b>שום דבר לא נשלח אוטומטית.</b> אתה מחליט אם לשלוח אותו. היומן עשוי לכלול שמות של משחקים ותוכנות, ולכן כדאי לפתוח ולעיין בו לפני שליחה.</p>
-<h2>מתי LootBox משתמש ברשת</h2>
-<table>
+</div><div class="card"><h2>מתי LootBox משתמש ברשת</h2>
+<div class="table" tabindex="0"><table>
 <tr><th>מתי</th><th>לאן</th><th>מה נשלח</th></tr>
-<tr><td><b>הורדת מודל AI.</b> רק אחרי לחיצה על &quot;הורד ובדוק&quot;. נעצרת כשמשחק פתוח</td><td><code dir="ltr">huggingface.co</code> (HTTPS)</td><td>בקשת קובץ רגילה, עם הכותרת <code dir="ltr">User-Agent: LootBox.AI</code> ו-<code dir="ltr">Range</code> להמשך הורדה. כתובת ה-IP שלך נראית לשרת, כמו בכל הורדה</td></tr>
-<tr><td><b>הורדת PresentMon.</b> הקוד קיים (<code dir="ltr">fpssetup.py</code>), אבל בגרסה הזו אף כפתור או פקודה לא קוראים לו. PresentMon מצורף לחבילה, ולכן אין הורדה</td><td><code dir="ltr">api.github.com</code>, <code dir="ltr">github.com</code> ו-<code dir="ltr">objects.githubusercontent.com</code></td><td>אם תופעל בעתיד: בקשה לגרסה האחרונה והורדת הקובץ, ובדיקת חתימה דיגיטלית של Intel</td></tr>
-<tr><td><b>בדיקת עדכון.</b> אוטומטית בכל פתיחה של החלון, ולכל היותר פעם ב-30 דקות. אפשר גם ללחוץ &quot;בדוק עכשיו&quot;. כבויה אם אין כתובת עדכון</td><td>הכתובת ש-LootBox הוגדר איתה (<code dir="ltr">update.feed</code> או הקובץ <code dir="ltr">update-feed.txt</code>). רק HTTPS, או תיקייה מקומית</td><td>בקשה לקובץ <code dir="ltr">update.json</code> עם <code dir="ltr">User-Agent: LootBox.AI</code>. לא נשלחים מזהה, גרסה או פרטי מחשב. השרת כן רואה את ה-IP</td></tr>
-<tr><td><b>הורדת עדכון.</b> רק אחרי &quot;עדכן עכשיו&quot;</td><td>אותה כתובת</td><td>בקשה לקובץ ההתקנה. הוא נבדק לפי גודל ו-SHA-256 לפני שמריצים אותו</td></tr>
-<tr><td><b>צ&#x27;אט Claude.</b> רק אם חיברת מפתח API משלך בלשונית AI בכפתור &quot;חבר&quot;</td><td><code dir="ltr">api.anthropic.com</code></td><td>כל הודעה שאתה כותב, השיחה עד כה, סיכום של הגדרות LootBox, ותוצאות של פקודות שהצ&#x27;אט מריץ. אותו דבר נשלח לבדיקת המפתח (בקשת רשימת מודלים, בלי הודעה)</td></tr>
-<tr><td><b>בדיקת פינג.</b> כל עוד החלון פתוח או משחק רץ, פעם בשנייה</td><td>הנתב שלך, ו-<code dir="ltr">1.1.1.1</code> (Cloudflare)</td><td>חבילת ICMP ריקה עם הטקסט <code dir="ltr">LootBox.AI ping</code>. אין תוכן אישי. הכתובת שלך נראית ל-1.1.1.1</td></tr>
-</table>
+<tr><td data-label="מתי"><b>הורדת מודל AI.</b> רק אחרי לחיצה על &quot;הורד ובדוק&quot;. נעצרת כשמשחק פתוח</td><td data-label="לאן"><code dir="ltr">huggingface.co</code> (HTTPS)</td><td data-label="מה נשלח">בקשת קובץ רגילה, עם הכותרת <code dir="ltr">User-Agent: LootBox.AI</code> ו-<code dir="ltr">Range</code> להמשך הורדה. כתובת ה-IP שלך נראית לשרת, כמו בכל הורדה</td></tr>
+<tr><td data-label="מתי"><b>הורדת PresentMon.</b> הקוד קיים (<code dir="ltr">fpssetup.py</code>), אבל בגרסה הזו אף כפתור או פקודה לא קוראים לו. PresentMon מצורף לחבילה, ולכן אין הורדה</td><td data-label="לאן"><code dir="ltr">api.github.com</code>, <code dir="ltr">github.com</code> ו-<code dir="ltr">objects.githubusercontent.com</code></td><td data-label="מה נשלח">אם תופעל בעתיד: בקשה לגרסה האחרונה והורדת הקובץ, ובדיקת חתימה דיגיטלית של Intel</td></tr>
+<tr><td data-label="מתי"><b>בדיקת עדכון.</b> אוטומטית בכל פתיחה של החלון, ולכל היותר פעם ב-30 דקות. אפשר גם ללחוץ &quot;בדוק עכשיו&quot;. כבויה אם אין כתובת עדכון</td><td data-label="לאן">הכתובת ש-LootBox הוגדר איתה (<code dir="ltr">update.feed</code> או הקובץ <code dir="ltr">update-feed.txt</code>). רק HTTPS, או תיקייה מקומית</td><td data-label="מה נשלח">בקשה לקובץ <code dir="ltr">update.json</code> עם <code dir="ltr">User-Agent: LootBox.AI</code>. לא נשלחים מזהה, גרסה או פרטי מחשב. השרת כן רואה את ה-IP</td></tr>
+<tr><td data-label="מתי"><b>הורדת עדכון.</b> רק אחרי &quot;עדכן עכשיו&quot;</td><td data-label="לאן">אותה כתובת</td><td data-label="מה נשלח">בקשה לקובץ ההתקנה. הוא נבדק לפי גודל ו-SHA-256 לפני שמריצים אותו</td></tr>
+<tr><td data-label="מתי"><b>צ&#x27;אט Claude.</b> רק אם חיברת מפתח API משלך בלשונית AI בכפתור &quot;חבר&quot;</td><td data-label="לאן"><code dir="ltr">api.anthropic.com</code></td><td data-label="מה נשלח">כל הודעה שאתה כותב, השיחה עד כה, סיכום של הגדרות LootBox, ותוצאות של פקודות שהצ&#x27;אט מריץ. אותו דבר נשלח לבדיקת המפתח (בקשת רשימת מודלים, בלי הודעה)</td></tr>
+<tr><td data-label="מתי"><b>בדיקת פינג.</b> כל עוד החלון פתוח או משחק רץ, פעם בשנייה</td><td data-label="לאן">הנתב שלך, ו-<code dir="ltr">1.1.1.1</code> (Cloudflare)</td><td data-label="מה נשלח">חבילת ICMP ריקה עם הטקסט <code dir="ltr">LootBox.AI ping</code>. אין תוכן אישי. הכתובת שלך נראית ל-1.1.1.1</td></tr>
+</table></div>
 <h3>חשוב לדעת על Claude</h3>
 <ul>
 <li>בלי מפתח, שום דבר לא נשלח ל-Anthropic. המודל המקומי עונה במחשב.</li>
@@ -144,6 +229,14 @@ section{border-top:1px solid #1b3554} section:first-of-type{border:0}
 <li>אל תכתוב בצ&#x27;אט סיסמאות או מידע אישי כשמחובר Claude.</li>
 <li>יש בקוד אפשרות לשרת ביניים (relay), אבל היא כבויה, והיא לא מצורפת לחבילה.</li>
 </ul>
+<h3>מה קורה עם מה שאתה שולח לנו</h3>
+<ul>
+<li>אם תכתוב לתמיכה או תשלח דוח, נקבל את כתובת הדוא&quot;ל שלך ואת מה ששלחת. נשתמש בזה כדי לענות ולתקן.</li>
+<li>לא חייבים לשלוח. בלי זה אולי לא נוכל לעזור בתקלה.</li>
+<li>אפשר לבקש לראות, לתקן או למחוק את מה ששלחת. הכתובת בסוף המסמך.</li>
+<li>בקנייה, חברת התשלומים מקבלת את פרטי התשלום לפי מדיניות הפרטיות שלה.</li>
+<li>האתר וההורדה מתארחים ב-GitHub. GitHub רואה את כתובת ה-IP של מי שנכנס.</li>
+</ul>
 <h3>חיבורים שנשארים במחשב</h3>
 <p>אלה לא יוצאים לאינטרנט: המודל המקומי רץ על <code dir="ltr">127.0.0.1</code> עם מפתח אקראי; Razer Chroma על <code dir="ltr">localhost:54235</code>; OpenRGB על <code dir="ltr">127.0.0.1</code> אם הוא פתוח.</p>
 <h3>מה LootBox לא עושה</h3>
@@ -152,14 +245,16 @@ section{border-top:1px solid #1b3554} section:first-of-type{border:0}
 <li>לא משתמש ב-winget ולא מתקין תוכנות אחרות.</li>
 <li>לא מוריד דבר בלי לחיצה שלך, חוץ מבדיקת העדכון שמורידה קובץ קטן.</li>
 </ul>
-<h2>שינויים שנשארים במחשב אחרי הסגירה</h2>
+</div><div class="card"><h2>שינויים שנשארים במחשב אחרי הסגירה</h2>
 <ul>
 <li><b>קיצור בתיקיית ההפעלה של Windows</b> בשם <code dir="ltr">LootBox.AI Lighting</code>. המתקין יוצר אותו לכל המשתמשים. הוא מפעיל בכניסה למחשב תהליך קטן שמחזיר את תאורת המקלדת. ההסרה מוחקת אותו.</li>
 <li><b>משימה מתוזמנת</b> <code dir="ltr">LootBoxAI-Lighting</code>. המתקין יוצר אותה לכל המשתמשים, והיא מפעילה את אותו תהליך מיד בכניסה למחשב, בלי הרשאות מנהל. ההסרה מוחקת אותה.</li>
 <li><b>משימה מתוזמנת</b> <code dir="ltr">LootBoxAI-Autostart</code>. נוצרת רק אם הפעלת הפעלה אוטומטית בשורת הפקודה (<code dir="ltr">--autostart on</code>). ההסרה מוחקת אותה.</li>
+<li>הגדרות Fortnite שהשתנו: מגבלת FPS, מצב מסך, VSync, האצת עכבר ואיכות גרפית. מחזירים אותן בתוך המשחק. הפירוט ב-<code dir="ltr">docs\terms.md</code>.</li>
+<li>הגדרת הנדידה של ה-Wi-Fi, אם ביקשת לתקן אותה.</li>
 <li>פעולות קבועות שסומנו כך, כמו כיבוי תוכנות הפעלה. אפשר להפעיל אותן מחדש במנהל המשימות, בלשונית &quot;אפליקציות הפעלה&quot;.</li>
 </ul>
-<h2>איך מוחקים הכול</h2>
+</div><div class="card"><h2>איך מוחקים הכול</h2>
 <ol>
 <li>סגור את LootBox.AI ולחץ &quot;עצירה&quot; כדי שהכול יחזור.</li>
 <li>אם חיברת Claude: בלשונית AI לחץ &quot;נתק&quot;. זה מוחק את <code dir="ltr">claude.key</code>.</li>
@@ -168,31 +263,31 @@ section{border-top:1px solid #1b3554} section:first-of-type{border:0}
 <li>מחק דוחות בעיה ששמרת בשולחן העבודה (<code dir="ltr">LootBox-report-*.zip</code>).</li>
 </ol>
 <p>כדי למחוק רק שיחה: בלשונית AI לחץ &quot;מחק שיחה&quot;.</p>
-<h2>ילדים</h2>
+</div><div class="card"><h2>ילדים</h2>
 <p>מגיל 13. לקנייה צריך להיות בן 18, או לקבל אישור מהורה</p>
-<h2>שינויים במסמך</h2>
+</div><div class="card"><h2>שינויים במסמך</h2>
 <p>20/12/2026</p>
-<h2>יצירת קשר</h2>
-<p>פרטי המוכר יפורסמו לפני תחילת המכירה</p></section><section id="trouble"><h1>פתרון תקלות</h1>
-<p>עשר בעיות שמשתמש חדש פוגש הכי הרבה. שמות הכפתורים הם כפי שהם מופיעים באפליקציה.</p>
+</div><div class="card"><h2>יצירת קשר</h2>
+<p>פרטי המוכר יפורסמו לפני תחילת המכירה</p></div></section><section id="trouble"><h1>פתרון תקלות</h1>
+<p>שתים עשרה בעיות שמשתמש חדש פוגש הכי הרבה. שמות הכפתורים הם כפי שהם מופיעים באפליקציה.</p>
 <p>המסמכים האלה נפתחים בלשונית <b>בית</b>, בכפתור <b>עזרה ופרטיות</b>. הלשוניות בצד: <b>בית</b>, <b>ציוד ותאורה</b>, <b>AI</b>, <b>משחקים</b>, <b>המחשב שלי</b>.</p>
 <p>אם שום דבר לא עוזר: בלשונית <b>בית</b> לחץ <b>שלח דוח בעיה</b>. נוצר קובץ ZIP בשולחן העבודה. שלח אותו ל-yonatan.shlomi2013@gmail.com. שום דבר לא נשלח לבד.</p>
-<h2>1. אנטי-וירוס או SmartScreen מזהירים</h2>
+<div class="card"><h2>1. אנטי-וירוס או SmartScreen מזהירים</h2>
 <ul>
 <li>אזהרה לא אומרת שהקובץ מסוכן, וגם לא שהוא בטוח.</li>
-<li>ודא שהורדת מהמקום הרשמי: הכתובת שתפורסם באתר הזה.</li>
+<li>ודא שהורדת מהמקום הרשמי: <a class="url" dir="ltr" href="https://yonatanshlomi2013-lgtm.github.io/lootbox/">https://yonatanshlomi2013-lgtm.github.io/lootbox/</a>.</li>
 <li>בדוק שה-SHA-256 זהה לערך שבאתר. אם לא, אל תפעיל.</li>
 <li>אל תכבה את האנטי-וירוס.</li>
 <li>הקובץ לא חתום דיגיטלית כרגע. ההסבר המלא ב-<code dir="ltr">docs\antivirus.md</code>.</li>
 </ul>
-<h2>2. לא אישרתי את בקשת מנהל המערכת</h2>
+</div><div class="card"><h2>2. לא אישרתי את בקשת מנהל המערכת</h2>
 <ul>
 <li>החלון רץ בלי הרשאות מנהל. רק העוזר שמבצע שינויים מבקש אותן.</li>
 <li>בלי אישור LootBox מודד ומסביר, אבל לא משנה עדיפויות או תוכנית חשמל.</li>
 <li>לחץ <b>הפעלה</b> ובחלון של Windows בחר &quot;כן&quot;.</li>
 <li>אם הבקשה נעלמה: <b>עצירה</b> ואז <b>הפעלה</b> שוב.</li>
 </ul>
-<h2>3. לא מוצג FPS</h2>
+</div><div class="card"><h2>3. לא מוצג FPS</h2>
 <ul>
 <li>FPS מוצג רק כשמשחק רץ, ורק אם יש מקור מדידה.</li>
 <li>המקור המצורף הוא Intel PresentMon, בקובץ <code dir="ltr">tools\PresentMon.exe</code>.</li>
@@ -202,14 +297,14 @@ section{border-top:1px solid #1b3554} section:first-of-type{border:0}
 <li>בלשונית <b>משחקים</b> לחץ <b>הוסף משחק</b> ובחר את קובץ ה-exe, אם המשחק לא מזוהה.</li>
 <li>בלשונית <b>המחשב שלי</b> לחץ <b>בדוק את המחשב</b>.</li>
 </ul>
-<h2>4. המקלדת או העכבר לא מזוהים</h2>
+</div><div class="card"><h2>4. המקלדת או העכבר לא מזוהים</h2>
 <ul>
 <li>בלשונית <b>ציוד ותאורה</b> לחץ <b>סרוק מחשב</b>.</li>
 <li>נבדקו בפועל רק ROCCAT Pyro ו-Razer DeathAdder Essential. השאר לא נבדקו במכשיר: <code dir="ltr">docs\compatibility.md</code>.</li>
 <li>נסה לסגור תוכנת יצרן (Synapse, Swarm) ולסרוק שוב.</li>
 <li>התאורה לא נשמרת אחרי סגירה? אל תמחק את הקיצור <code dir="ltr">LootBox.AI Lighting</code> מתיקיית ההפעלה של Windows.</li>
 </ul>
-<h2>5. מודל ה-AI לא יורד</h2>
+</div><div class="card"><h2>5. מודל ה-AI לא יורד</h2>
 <ul>
 <li>ההורדה מתחילה רק אחרי <b>הורד ובדוק</b>, בלשונית <b>AI</b>.</li>
 <li>היא מחכה כל עוד משחק פתוח.</li>
@@ -218,37 +313,195 @@ section{border-top:1px solid #1b3554} section:first-of-type{border:0}
 <li>&quot;הקובץ לא היה הרשמי&quot;: הוא נמחק. נסה שוב.</li>
 <li>בלי מודל LootBox עונה לפי החוקים שלו.</li>
 </ul>
-<h2>6. איך מבטלים את כל השינויים</h2>
+</div><div class="card"><h2>6. איך מבטלים את כל השינויים</h2>
 <ul>
 <li>לחץ <b>שחזור הגדרות</b> ב<b>בית</b>, או Ctrl+Alt+F11.</li>
 <li>לחץ <b>עצירה</b>. העוזר מחזיר מה ששינה.</li>
-<li>פעולות קבועות, כמו כיבוי תוכנות הפעלה, חוזרות רק ידנית: מנהל המשימות ← אפליקציות הפעלה.</li>
+<li>כיבוי תוכנות הפעלה חוזר רק ידנית: מנהל המשימות ← אפליקציות הפעלה.</li>
+<li>הגדרות Fortnite חוזרות רק בתוך המשחק. ראה סעיף 11.</li>
 <li><b>בדיקת מצב</b> מראה אם נשארו שינויים שממתינים לשחזור.</li>
 <li>למשחק אחד בלי התערבות: <b>שחק בלי עזרה</b>.</li>
 </ul>
-<h2>7. עדכון לא מופיע או לא עובד</h2>
+</div><div class="card"><h2>7. עדכון לא מופיע או לא עובד</h2>
 <ul>
 <li>ב<b>בית</b>, תחת &quot;עדכוני תוכנה&quot;, לחץ <b>בדוק עכשיו</b>.</li>
-<li>אם כתוב שהעדכון כבוי, אין כתובת עדכון. הורד גרסה חדשה מ-הכתובת שתפורסם באתר הזה.</li>
+<li>אם כתוב שהעדכון כבוי, אין כתובת עדכון. הורד גרסה חדשה מ-<a class="url" dir="ltr" href="https://yonatanshlomi2013-lgtm.github.io/lootbox/">https://yonatanshlomi2013-lgtm.github.io/lootbox/</a>.</li>
 <li>כשיש גרסה חדשה לחץ <b>עדכן עכשיו</b>. LootBox ייסגר ויפתח מחדש.</li>
 <li>אם משחק פתוח, העדכון מחכה.</li>
 <li>&quot;המתקין לא תאם&quot;: הוא נמחק כי לא עבר בדיקה. אל תפעיל אותו ידנית.</li>
 </ul>
-<h2>8. הצ&#x27;אט לא מבין אותי</h2>
+</div><div class="card"><h2>8. הצ&#x27;אט לא מבין אותי</h2>
 <ul>
 <li>כתוב משפט קצר ופשוט.</li>
 <li>אם הצ&#x27;אט לא בטוח, הוא לא עושה כלום ומציג כפתורים. לחץ על מה שהתכוונת אליו.</li>
 <li>אם חיברת מפתח Claude, ההודעות נשלחות ל-Anthropic. לחץ <b>נתק</b> כדי לחזור למודל המקומי.</li>
 <li>למחיקת שיחה: <b>מחק שיחה</b>.</li>
 </ul>
-<h2>9. המקלדת מתעכבת במשחק</h2>
+</div><div class="card"><h2>9. המקלדת מתעכבת במשחק</h2>
 <ul>
 <li>לחץ <b>עצירה</b> ובדוק אם זה נעלם.</li>
 <li>לחץ <b>בדיקת מצב</b>. היא מתקנת שירותים מוקפאים ועדיפות משחק גבוהה מדי.</li>
 <li>אם זה חוזר, לחץ <b>שלח דוח בעיה</b> וכתוב איזה משחק רץ.</li>
 </ul>
-<h2>10. הסרה ומחיקת נתונים</h2>
+</div><div class="card"><h2>10. הסרה ומחיקת נתונים</h2>
 <ul>
 <li>הסרה: הגדרות Windows ← אפליקציות ← LootBox.AI.</li>
 <li>ההסרה משאירה בכוונה הגדרות, שיחות ומודלים. למחיקה מלאה: הסעיף &quot;איך מוחקים הכול&quot; ב-<code dir="ltr">docs\privacy.md</code>.</li>
-</ul></section></main></body></html>
+</ul>
+</div><div class="card"><h2>11. הגדרות Fortnite השתנו לבד</h2>
+<ul>
+<li>כשהעוזר נדלק ואחרי שהמשחק נסגר, LootBox עשוי לשנות את קובץ ההגדרות של Fortnite: מגבלת FPS, מסך מלא, מצב Performance, VSync, האצת עכבר, ואיכות גרפית מ-Epic ל-High.</li>
+<li><b>שחזור הגדרות</b> לא מחזיר את זה. שנה בחזרה בהגדרות בתוך Fortnite.</li>
+<li>כדי שזה לא יקרה שוב: לחץ <b>עצירה</b>, פתח את <code dir="ltr">%ProgramData%\LootBoxAI\laws.json</code>, וקבע <code dir="ltr">keep_fps_uncapped</code> ל-<code dir="ltr">false</code> תחת <code dir="ltr">game</code>.</li>
+</ul>
+</div><div class="card"><h2>12. תוכנה קפאה או נסגרה, או שהמשחק מזהיר</h2>
+<ul>
+<li>תוכנה שקפאה בזמן משחק: לחץ <b>עצירה</b>. היא תשוחרר.</li>
+<li>שמור את העבודה שלך לפני משחק. מה שלא נשמר בתוכנה שנסגרה לא חוזר.</li>
+<li>אם משחק או אנטי-צ&#x27;יט מציג אזהרה: סגור את המשחק, לחץ <b>עצירה</b>, ואל תפעיל את LootBox באותו משחק.</li>
+<li>אין אישור של אף מפעיל משחקים לשימוש ב-LootBox. על חסימת חשבון מחליט המפעיל בלבד, ולכן פונים אליו.</li>
+</ul></div></section><section id="terms"><h1>תנאי שימוש ב-LootBox.AI</h1>
+<blockquote>
+<p><b>טיוטה.</b> עורך דין עוד לא בדק את המסמך. לא מוכרים את המוצר לפני בדיקה כזו.</p>
+</blockquote>
+<div class="card"><h2>מי המוכר</h2>
+<ul>
+<li>שם: פרטי המוכר יפורסמו לפני תחילת המכירה</li>
+<li>דרך ליצור קשר: yonatan.shlomi2013@gmail.com</li>
+<li>מספר עוסק או חברה: יפורסם לפני תחילת המכירה</li>
+<li>כתובת: יפורסם לפני תחילת המכירה</li>
+</ul>
+</div><div class="card"><h2>מה המוצר</h2>
+<p>LootBox.AI היא תוכנה ל-Windows 10 ו-11. היא מודדת משחקים, מסבירה מה מגביל אותם, ויכולה לשנות הגדרות במחשב לפי החוקים שבחרת.</p>
+</div><div class="card"><h2>אין הבטחה לביצועים</h2>
+<ul>
+<li>LootBox לא מבטיח תוספת FPS.</li>
+<li>התוצאה תלויה במחשב, במשחק ובהגדרות שלך.</li>
+<li>לפעמים אין מה לשפר.</li>
+<li>מה נבדק בפועל, ועל איזה מחשב, כתוב ב-<code dir="ltr">docs\compatibility.md</code>. ציוד ומשחקים שלא מסומנים שם כ&quot;נבדק&quot; עלולים לא לעבוד.</li>
+</ul>
+</div><div class="card"><h2>מה אתה מקבל</h2>
+<ul>
+<li>רישיון שימוש אישי: עד 2 מחשבים של אותו בית</li>
+<li>עדכונים: כל העדכונים של גרסה 2, ללא תשלום נוסף</li>
+<li>התוכנה נמסרת כקובץ להורדה. אין משלוח.</li>
+</ul>
+</div><div class="card"><h2>מחיר ותשלום</h2>
+<ul>
+<li>מחיר: 59 ש&quot;ח, כולל מע&quot;מ אם חל</li>
+<li>אופן התשלום: תשלום חד-פעמי, בלי מנוי</li>
+</ul>
+</div><div class="card"><h2>ביטול והחזר כספי</h2>
+<ul>
+<li>תקופת ההחזר: 14 ימים מהקנייה או מקבלת אישור הקנייה, המאוחר מביניהם. החזר מלא ובלי דמי ביטול</li>
+<li>איך מבטלים: כותבים אל yonatan.shlomi2013@gmail.com. לא צריך להסביר למה.</li>
+<li>הכסף חוזר בתוך 14 ימים מיום שקיבלנו את הודעת הביטול.</li>
+<li>אם המוצר פגום או לא מתאים למה שהובטח, לא נגבים דמי ביטול.</li>
+<li>אדם עם מוגבלות, אזרח ותיק ועולה חדש זכאים לפעמים לתקופת ביטול ארוכה יותר לפי החוק.</li>
+<li>אם החוק נותן לך יותר ממה שכתוב כאן, החוק קובע.</li>
+</ul>
+</div><div class="card"><h2>מה LootBox משנה במחשב</h2>
+<p>העוזר רץ עם הרשאות מנהל, אחרי שאישרת אותן. כשהוא פועל הוא יכול:</p>
+<ul>
+<li><b>להקפיא תוכנות אחרות</b> בזמן משחק. תוכנה קפואה לא מגיבה עד שהיא משוחררת. שיחה, הורדה או הקלטה שרצות בה נעצרות.</li>
+<li><b>לסגור תוכנות</b>, אם ביקשת או אם בחרת במצב סגירה. <b>שמור את העבודה שלך לפני משחק.</b> עבודה שלא נשמרה עלולה ללכת לאיבוד, ו-LootBox לא יכול להחזיר אותה.</li>
+<li>לשנות עדיפות של תהליכים, כולל המשחק, ואת תוכנית החשמל.</li>
+<li>לקבוע מהירות מינימום לכרטיס מסך של NVIDIA בזמן משחק. הכרטיס עלול להתחמם ולצרוך יותר חשמל. זה לא אוברקלוק.</li>
+<li>לשנות את מהירות העכבר ואת תאורת הציוד.</li>
+<li><b>לערוך את קובץ ההגדרות של Fortnite</b> כשהמשחק סגור. הפירוט בסעיף הבא.</li>
+</ul>
+<p>רוב השינויים נרשמים, וחוזרים ב&quot;עצירה&quot; או ב&quot;שחזור הגדרות&quot;. השינויים האלה <b>נשארים</b> גם אחרי העצירה:</p>
+<ul>
+<li>הגדרות Fortnite.</li>
+<li>כיבוי תוכנות שעולות עם Windows.</li>
+<li>הגדרת הנדידה של ה-Wi-Fi, אם ביקשת לתקן אותה.</li>
+</ul>
+</div><div class="card"><h2>קובץ ההגדרות של Fortnite</h2>
+<p>כשהעוזר נדלק ואחרי שהמשחק נסגר, LootBox עשוי לשנות לבד את <code dir="ltr">GameUserSettings.ini</code>:</p>
+<ul>
+<li>להעלות את מגבלת ה-FPS לקצב הרענון של המסך.</li>
+<li>להחזיר מסך מלא ומצב Performance.</li>
+<li>לכבות VSync והאצת עכבר.</li>
+<li>להוריד איכות גרפית, כולל מרקמים, מ-Epic ל-High.</li>
+</ul>
+<p>כדי להחזיר: פתח את ההגדרות בתוך Fortnite. כדי שזה לא יקרה שוב, קבע <code dir="ltr">keep_fps_uncapped</code> ל-<code dir="ltr">false</code> תחת <code dir="ltr">game</code> בקובץ <code dir="ltr">%ProgramData%\LootBoxAI\laws.json</code>.</p>
+</div><div class="card"><h2>משחקים מקוונים וחסימת חשבון</h2>
+<ul>
+<li>LootBox לא מזריק קוד למשחק, לא קורא את הזיכרון שלו ולא עוקף אנטי-צ&#x27;יט. הוא לא מקפיא שירותי אנטי-צ&#x27;יט שהוא מכיר.</li>
+<li>הוא כן רץ ליד המשחק, משנה את העדיפות שלו, מקפיא תוכנות אחרות, ויכול לערוך את קובץ ההגדרות של Fortnite.</li>
+<li><b>אף מפעיל משחקים לא אישר את LootBox.</b> לכל משחק יש כללים משלו לגבי תוכנות אחרות, והם משתנים. המפעיל מחליט לבד אם לחסום חשבון.</li>
+<li>אנחנו לא יכולים להבטיח שלא תיחסם. קרא את כללי המשחק לפני השימוש. אם יש לך ספק, אל תפעיל את LootBox באותו משחק.</li>
+<li>אסור להשתמש ב-LootBox כדי לרמות במשחק או לעקוף הגנה.</li>
+</ul>
+</div><div class="card"><h2>תוכנות אבטחה</h2>
+<p>תוכנת אבטחה עשויה להתריע. אל תכבה אותה. קרא את <code dir="ltr">docs\antivirus.md</code>.</p>
+</div><div class="card"><h2>אחריות</h2>
+<ul>
+<li>אם התוכנה לא פועלת כמו שתואר, כתוב לנו. ננסה לתקן, ואם לא נצליח תוכל לקבל החזר לפי החוק.</li>
+<li>אנחנו לא אחראים להחלטות של מפעילי משחקים, לשינויים בתוכנות של אחרים, או לשימוש בניגוד לתנאים האלה, ככל שהחוק מתיר.</li>
+<li>ככל שהחוק מתיר, הסכום שנשלם על נזק לרכוש מוגבל למחיר ששילמת.</li>
+<li>ההגבלות האלה לא חלות על נזק לגוף, על נזק שנגרם בכוונה, או על זכות שהחוק לא מאפשר לוותר עליה.</li>
+</ul>
+<p>עורך דין חייב לבדוק את הסעיף הזה לפני מכירה.</p>
+</div><div class="card"><h2>גיל</h2>
+<p>מגיל 13. לקנייה צריך להיות בן 18, או לקבל אישור מהורה</p>
+</div><div class="card"><h2>פרטיות</h2>
+<p>מה נשמר ומה יוצא לרשת כתוב ב-<code dir="ltr">docs\privacy.md</code>.</p>
+</div><div class="card"><h2>שמות וסימנים של אחרים</h2>
+<p>LootBox.AI הוא מוצר עצמאי. הוא לא מוצר רשמי של אף אחת מהחברות האלה, ואף אחת מהן לא אישרה אותו, לא נותנת לו חסות ולא קשורה אליו: Epic Games, Mojang, Microsoft, Riot Games, Razer, ROCCAT, Turtle Beach, Logitech, SteelSeries, Corsair, NVIDIA, AMD, Intel, Anthropic, Google, Alibaba, Ollama ו-Python Software Foundation.</p>
+<p>השמות Fortnite, Minecraft, Windows, Claude, Razer, ROCCAT ושמות אחרים שייכים לבעליהם. הם מופיעים רק כדי להסביר עם מה LootBox עובד.</p>
+<p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+<p>LootBox.AI לא מוכר תיבות הפתעה (&quot;לוט בוקס&quot;), ואין בו הימורים, הגרלות או קנייה של פריטים למשחק.</p>
+</div><div class="card"><h2>רכיבים של אחרים</h2>
+<p>LootBox כולל ומוריד רכיבים של אחרים, ולכל אחד רישיון משלו. התנאים כאן לא מגבילים את הזכויות שהרישיונות האלה נותנים לך. הרשימה ב-<code dir="ltr">docs\third-party-licenses.md</code>.</p>
+<p>חיבור Claude הוא אופציונלי. הוא דורש מפתח שלך, והשימוש בו לפי התנאים, המחיר ודרישת הגיל של Anthropic.</p>
+<p>המודל המקומי עלול לטעות. אל תסתמך עליו בהחלטות חשובות.</p>
+</div><div class="card"><h2>זכויות יוצרים</h2>
+<p>הזכויות בקוד של LootBox.AI שמורות ל: יפורסם לפני תחילת המכירה</p>
+<p>מותר לקרוא את הקוד ולשנות אותו לשימוש אישי במחשב שלך. אסור למכור או להפיץ את התוכנה בלי אישור. זה לא חל על רכיבים של אחרים.</p>
+</div><div class="card"><h2>שינוי התנאים</h2>
+<p>שינוי חל רק על קנייה חדשה, או על גרסה חדשה שבחרת להתקין אחרי שהוצג לך השינוי. הוא לא פוגע בזכויות מקנייה קודמת.</p>
+</div><div class="card"><h2>דין וסמכות</h2>
+<p>חל הדין הישראלי. בית המשפט המוסמך נקבע לפי החוק.</p></div></section></main><script>
+(() => {
+  const bar = document.querySelector('.progress');
+  const links = [...document.querySelectorAll('nav a[href^="#"]')];
+  const sections = links.map(a => document.getElementById(a.hash.slice(1)));
+  let queued = false;
+  const nav = document.querySelector('nav');
+  const measure = () => document.documentElement.style.setProperty('--bar-h', `${nav.offsetHeight + 8}px`);
+  measure();
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  const update = () => {
+    queued = false;
+    const room = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${room > 0 ? Math.min(1, scrollY / room) : 0})`;
+    let now = -1;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .35) now = i; });
+    if (room > 0 && scrollY >= room - 2) now = sections.length - 1;
+    links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, {passive: true});
+  addEventListener('resize', queue);
+  addEventListener('load', queue);
+  update();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.card').forEach(card => card.addEventListener('pointermove', e => {
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--x', `${e.clientX - box.left}px`);
+    card.style.setProperty('--y', `${e.clientY - box.top}px`);
+  }));
+  if (!('IntersectionObserver' in window)) return;
+  const seen = new IntersectionObserver(found => found.forEach(f => {
+    if (f.isIntersecting || f.boundingClientRect.bottom < 0) {
+      f.target.classList.remove('wait');
+      seen.unobserve(f.target);
+    }
+  }));
+  document.querySelectorAll('.card, section>h1').forEach(el => {
+    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); seen.observe(el); }
+  });
+})();
+</script></body></html>
