@@ -1,7 +1,7 @@
 {
-  "version": "2.8.2",
+  "version": "2.9.0",
   "setup": "LootBox.AI.Setup.exe",
-  "sha256": "a3bcf6f04eb5f4efbd518a1193c30b281ac6ee0c7a7856fa38993b21e14ba561",
-  "size": 51529216,
-  "notes": "משחק שני לא נעצר, ושחזור גם בכיבוי מהצ'אט"
+  "sha256": "17d64748e84bd8103fccb8c219a370ed0bc014a2b42be5f9bafc7e6d8955d4fe",
+  "size": 51533312,
+  "notes": "קל יותר בזמן משחק"
 }
