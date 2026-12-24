@@ -11,7 +11,7 @@ td,th{border:1px solid #24476f;padding:8px 10px;text-align:start;vertical-align:
 blockquote{border-inline-start:3px solid #1e88ff;margin:14px 0;padding:2px 16px;color:#a9bdd6}
 section{border-top:1px solid #1b3554} section:first-of-type{border:0}
 :root{--bg:#0a1526;--bar:#0f1b2d;--card:#0c1a2d;--hover:#12263e;--soft:#0e3457;--line:#1b3a56;--well:#081221;--text:#f3f8fd;--dim:#a3b6ca;--accent:#57d3f7;--fill:#1f90ff}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);overflow-wrap:break-word}
 main{max-width:1100px;padding:0 18px 90px}
 a{color:var(--accent);text-underline-offset:3px}
@@ -21,7 +21,7 @@ a:focus-visible,.table:focus-visible{outline:3px solid var(--accent);outline-off
 nav{position:sticky;top:0;z-index:5;gap:8px;margin:0 -18px 18px;padding:12px 18px;background:var(--bg);
   border-bottom:1px solid var(--line)}
 nav a{position:relative;isolation:isolate;background:var(--card);border:1px solid var(--line);border-radius:10px;
-  padding:6px 14px;color:var(--text);font-size:15px}
+  display:flex;align-items:center;min-height:44px;padding:6px 14px;color:var(--text);font-size:15px}
 nav a::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:10px;background:var(--soft);
   border:1px solid var(--accent);opacity:0;transform:scale(.9);transition:opacity .25s,transform .25s}
 nav a:hover::before{opacity:.55;transform:none}
@@ -49,7 +49,7 @@ ul,ol{padding-inline-start:24px}
 li{margin-bottom:4px}
 li::marker{color:var(--accent)}
 code{background:var(--well);border:1px solid var(--line)}
-a.url{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+a.url{display:inline-block;padding-block:9px;max-width:100%;overflow-wrap:anywhere}
 .table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px}
 table{display:table;width:100%;min-width:420px;margin:0;border-collapse:collapse;overflow:visible}
 td,th{border:0;border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}
@@ -67,10 +67,13 @@ blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
   td{border:0!important;padding:2px 0}
   td[data-label]::before{content:attr(data-label);display:block;font-size:13px;font-weight:600;color:var(--accent)}
   td:first-child{font-weight:600}
-  nav{gap:6px;padding:10px}
-  nav{margin-inline:-18px}
-  nav a{font-size:14px;padding:6px 10px}
+  nav a{font-size:14px;padding:6px 11px}
 }
+/* One row that slides sideways: a bar of three rows hid a third of a small
+   phone. On a phone held sideways it scrolls away with the page. */
+@media (max-width:959px){nav{flex-wrap:nowrap;gap:6px;padding:8px 18px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  nav a{flex:none;white-space:nowrap}}
+@media (max-width:959px) and (max-height:480px){nav{position:static}}
 @media (max-width:959px){section,section:first-of-type{scroll-margin-top:var(--bar-h,150px)}}
 .card,section>h1{transition:opacity .5s ease-out,transform .5s cubic-bezier(.2,.7,.2,1)}
 .wait{opacity:0;transform:translateY(18px)}
@@ -157,13 +160,13 @@ blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
 <p>It monitors game FPS from supported external sources and can apply system</p>
 <p>changes after requesting administrator permission. Many actions are logged</p>
 <p>and reversible; some are intentionally persistent and reported to the user.</p>
-<p>It has no telemetry. Optional network activity includes requested model and</p>
-<p>PresentMon downloads; Claude chat sends messages to Anthropic when enabled.</p>
+<p>It has no telemetry. Network activity: an update check, ping, and model or</p>
+<p>update downloads the user asks for; Claude chat sends messages to Anthropic when enabled.</p>
 </blockquote>
 <p>התאם את הטקסט אם משהו השתנה באפליקציה.</p>
 </div><div class="card"><h2>חתימת קוד</h2>
 <p>חתימת קוד מזהה את המפרסם ומאפשרת לבדוק אם קובץ חתום שונה מאז החתימה. היא אינה מבטיחה שכל אנטי-וירוס או SmartScreen יאשרו את הקובץ; מוניטין, תהליך ההפצה וההתנהגות בפועל עדיין משפיעים. עלויות ותנאים משתנים לפי ספק.</p></div></section><section id="privacy"><h1>פרטיות ב-LootBox.AI</h1>
-<p>המסמך נכתב לפי הקוד של גרסה 2.9.0. הוא מתאר מה נשמר, מה יוצא לרשת, ואיך מוחקים הכול.</p>
+<p>המסמך נכתב לפי הקוד של גרסה 3.2.3. הוא מתאר מה נשמר, מה יוצא לרשת, ואיך מוחקים הכול.</p>
 <blockquote>
 <p><b>טיוטה.</b> פרטי המוכר יפורסמו לפני תחילת המכירה. עורך דין צריך לעבור על המסמך לפני מכירה.</p>
 </blockquote>
@@ -181,7 +184,8 @@ blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
 <tr><td data-label="קובץ"><code dir="ltr">laws.json</code></td><td data-label="מה יש בו">ההגדרות והחוקים שלך</td></tr>
 <tr><td data-label="קובץ"><code dir="ltr">lootbox.log</code></td><td data-label="מה יש בו">יומן עבודה. עשוי לכלול שמות של משחקים ותוכנות</td></tr>
 <tr><td data-label="קובץ"><code dir="ltr">session-journal.jsonl</code>, <code dir="ltr">session-history.jsonl</code></td><td data-label="מה יש בו">רשימת השינויים שנעשו, כדי שאפשר יהיה לשחזר אותם</td></tr>
-<tr><td data-label="קובץ"><code dir="ltr">results.jsonl</code>, <code dir="ltr">result-feedback.json</code></td><td data-label="מה יש בו">תוצאות לפני ואחרי משחק, ותשובות &quot;עזר או לא&quot; שלך</td></tr>
+<tr><td data-label="קובץ"><code dir="ltr">results.jsonl</code>, <code dir="ltr">result-feedback.json</code></td><td data-label="מה יש בו">תוצאות לפני ואחרי משחק, ותשובות &quot;עזר או לא&quot; שלך. ב-Fortnite Creative נשמר גם קוד המפה ששיחקת בה</td></tr>
+<tr><td data-label="קובץ"><code dir="ltr">fairtest.json</code></td><td data-label="מה יש בו">המצב והתוצאה של מבחן ה-FPS האחרון</td></tr>
 <tr><td data-label="קובץ"><code dir="ltr">live.json</code></td><td data-label="מה יש בו">מדדי FPS בזמן אמת</td></tr>
 <tr><td data-label="קובץ"><code dir="ltr">commands.jsonl</code>, <code dir="ltr">command-results.jsonl</code>, <code dir="ltr">daemon.pid</code></td><td data-label="מה יש בו">תקשורת בין החלון לעוזר</td></tr>
 <tr><td data-label="קובץ"><code dir="ltr">update-check.json</code>, תיקיית <code dir="ltr">updates</code></td><td data-label="מה יש בו">תוצאת בדיקת העדכון האחרונה, ומתקין שהורד</td></tr>
@@ -250,7 +254,8 @@ blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
 <li><b>קיצור בתיקיית ההפעלה של Windows</b> בשם <code dir="ltr">LootBox.AI Lighting</code>. המתקין יוצר אותו לכל המשתמשים. הוא מפעיל בכניסה למחשב תהליך קטן שמחזיר את תאורת המקלדת. ההסרה מוחקת אותו.</li>
 <li><b>משימה מתוזמנת</b> <code dir="ltr">LootBoxAI-Lighting</code>. המתקין יוצר אותה לכל המשתמשים, והיא מפעילה את אותו תהליך מיד בכניסה למחשב, בלי הרשאות מנהל. ההסרה מוחקת אותה.</li>
 <li><b>משימה מתוזמנת</b> <code dir="ltr">LootBoxAI-Autostart</code>. נוצרת רק אם הפעלת הפעלה אוטומטית בשורת הפקודה (<code dir="ltr">--autostart on</code>). ההסרה מוחקת אותה.</li>
-<li>הגדרות Fortnite שהשתנו: מגבלת FPS, מצב מסך, VSync, האצת עכבר ואיכות גרפית. מחזירים אותן בתוך המשחק. הפירוט ב-<code dir="ltr">docs\terms.md</code>.</li>
+<li>הגדרות Fortnite שהשתנו: מגבלת FPS, מצב מסך, VSync, האצת עכבר ואיכות גרפית. זה קורה רק אם המתג לתיקון הגדרות Fortnite בלשונית המשחקים דלוק, והוא כבוי אצל לקוח חדש. מחזירים אותן בתוך המשחק. הפירוט ב-<code dir="ltr">docs\terms.md</code>.</li>
+<li>הבחירה של Windows באיזה כרטיס מסך המשחק משתמש, במחשב עם שני כרטיסים. אפשר לשנות אותה בהגדרות Windows ← מערכת ← תצוגה ← גרפיקה.</li>
 <li>הגדרת הנדידה של ה-Wi-Fi, אם ביקשת לתקן אותה.</li>
 <li>פעולות קבועות שסומנו כך, כמו כיבוי תוכנות הפעלה. אפשר להפעיל אותן מחדש במנהל המשימות, בלשונית &quot;אפליקציות הפעלה&quot;.</li>
 </ul>
@@ -269,9 +274,9 @@ blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
 <p>20/12/2026</p>
 </div><div class="card"><h2>יצירת קשר</h2>
 <p>פרטי המוכר יפורסמו לפני תחילת המכירה</p></div></section><section id="trouble"><h1>פתרון תקלות</h1>
-<p>שתים עשרה בעיות שמשתמש חדש פוגש הכי הרבה. שמות הכפתורים הם כפי שהם מופיעים באפליקציה.</p>
+<p>תשובות קצרות לבעיות ולשאלות שיכולות לעלות. שמות הכפתורים הם כפי שהם מופיעים באפליקציה. LootBox נבדק עד עכשיו על מחשב אחד, ולכן במחשב אחר דברים יכולים להיראות אחרת.</p>
 <p>המסמכים האלה נפתחים בלשונית <b>בית</b>, בכפתור <b>עזרה ופרטיות</b>. הלשוניות בצד: <b>בית</b>, <b>ציוד ותאורה</b>, <b>AI</b>, <b>משחקים</b>, <b>המחשב שלי</b>.</p>
-<p>אם שום דבר לא עוזר: בלשונית <b>בית</b> לחץ <b>שלח דוח בעיה</b>. נוצר קובץ ZIP בשולחן העבודה. שלח אותו ל-yonatan.shlomi2013@gmail.com. שום דבר לא נשלח לבד.</p>
+<p>אם שום דבר לא עוזר: בלשונית <b>בית</b> לחץ <b>שלח דוח בעיה</b>. נוצר קובץ ZIP בשולחן העבודה. שלח אותו ל-כתובת התמיכה שתפורסם באתר LootBox. שום דבר לא נשלח לבד.</p>
 <div class="card"><h2>1. אנטי-וירוס או SmartScreen מזהירים</h2>
 <ul>
 <li>אזהרה לא אומרת שהקובץ מסוכן, וגם לא שהוא בטוח.</li>
@@ -293,7 +298,7 @@ blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
 <li>המקור המצורף הוא Intel PresentMon, בקובץ <code dir="ltr">tools\PresentMon.exe</code>.</li>
 <li>לחץ <b>בדיקת מצב</b> ב<b>בית</b>. אם כתוב &quot;אין מקור FPS&quot;, הקובץ חסר.</li>
 <li>ייתכן שהאנטי-וירוס הסגיר או מחק אותו. בדוק את ההיסטוריה שלו.</li>
-<li>חלופה: התקן MSI Afterburner (כולל RivaTuner).</li>
+<li>חלופה: MSI Afterburner (כולל RivaTuner). החיבור אליו קיים בקוד, ועוד לא נבדק במשחק.</li>
 <li>בלשונית <b>משחקים</b> לחץ <b>הוסף משחק</b> ובחר את קובץ ה-exe, אם המשחק לא מזוהה.</li>
 <li>בלשונית <b>המחשב שלי</b> לחץ <b>בדוק את המחשב</b>.</li>
 </ul>
@@ -350,9 +355,10 @@ blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
 </ul>
 </div><div class="card"><h2>11. הגדרות Fortnite השתנו לבד</h2>
 <ul>
-<li>כשהעוזר נדלק ואחרי שהמשחק נסגר, LootBox עשוי לשנות את קובץ ההגדרות של Fortnite: מגבלת FPS, מסך מלא, מצב Performance, VSync, האצת עכבר, ואיכות גרפית מ-Epic ל-High.</li>
+<li>זה קורה רק אם <b>לתקן לבד את הגדרות Fortnite</b> מופעל בלשונית <b>משחקים</b>. בהתקנה חדשה הוא כבוי. בחירה שנשמרה בגרסה קודמת נשארת.</li>
+<li>כשהוא מופעל, LootBox עשוי לשנות את קובץ ההגדרות של Fortnite כשהעוזר נדלק ואחרי שהמשחק נסגר: מגבלת FPS, מסך מלא, מצב Performance, VSync, האצת עכבר, ואיכות גרפית מ-Epic ל-High. הוא לא משנה מרקמים או רזולוציה.</li>
 <li><b>שחזור הגדרות</b> לא מחזיר את זה. שנה בחזרה בהגדרות בתוך Fortnite.</li>
-<li>כדי שזה לא יקרה שוב: לחץ <b>עצירה</b>, פתח את <code dir="ltr">%ProgramData%\LootBoxAI\laws.json</code>, וקבע <code dir="ltr">keep_fps_uncapped</code> ל-<code dir="ltr">false</code> תחת <code dir="ltr">game</code>.</li>
+<li>כדי שזה לא יקרה שוב: כבה את <b>לתקן לבד את הגדרות Fortnite</b>.</li>
 </ul>
 </div><div class="card"><h2>12. תוכנה קפאה או נסגרה, או שהמשחק מזהיר</h2>
 <ul>
@@ -360,6 +366,47 @@ blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
 <li>שמור את העבודה שלך לפני משחק. מה שלא נשמר בתוכנה שנסגרה לא חוזר.</li>
 <li>אם משחק או אנטי-צ&#x27;יט מציג אזהרה: סגור את המשחק, לחץ <b>עצירה</b>, ואל תפעיל את LootBox באותו משחק.</li>
 <li>אין אישור של אף מפעיל משחקים לשימוש ב-LootBox. על חסימת חשבון מחליט המפעיל בלבד, ולכן פונים אליו.</li>
+</ul>
+</div><div class="card"><h2>13. המשחק רץ בחלון</h2>
+<ul>
+<li>בהרבה משחקים, וגם ב-Fortnite, לחיצה על Alt+Enter מחזירה למסך מלא.</li>
+<li>אם זה לא עוזר: בהגדרות הווידאו של המשחק בחר מסך מלא, ואת הרזולוציה של המסך עצמו (בדרך כלל כתוב לידה Native).</li>
+<li>חלון רגיל מקטין את התמונה ויכול להוסיף עיכוב. כמה זה משפיע תלוי במשחק ובמחשב.</li>
+<li>חלון בלי מסגרת, שממלא את כל המסך, הוא לא תקלה. אם המשחק רץ טוב, אין צורך לשנות.</li>
+</ul>
+</div><div class="card"><h2>14. מגבלת ה-FPS גבוהה מקצב הרענון של המסך</h2>
+<ul>
+<li>מסך של 144Hz מתחלף 144 פעמים בשנייה. אם המשחק מגיע ליותר מ-144 FPS, את הפריימים הנוספים כמעט לא רואים.</li>
+<li>זה לא מזיק. לפעמים יש קצת פחות עיכוב, ומצד שני המחשב עובד קשה יותר ומתחמם.</li>
+<li>כדי שהמחשב יהיה קריר ושקט יותר, הגבל את ה-FPS במשחק לקצב הרענון של המסך.</li>
+<li>איפה רואים את קצב הרענון: הגדרות Windows ← מערכת ← תצוגה ← תצוגה מתקדמת.</li>
+<li>אם קצב הרענון שם נמוך ממה שכתוב על המסך שלך, אפשר לבחור שם קצב גבוה יותר.</li>
+</ul>
+</div><div class="card"><h2>15. FPS נמוך או אינטרנט לא טוב: איך יודעים</h2>
+<div class="table" tabindex="0"><table>
+<tr><th>מה רואים</th><th>כנראה</th></tr>
+<tr><td data-label="מה רואים">התמונה לא חלקה, גם כשרק מסובבים את המצלמה</td><td data-label="כנראה">FPS נמוך</td></tr>
+<tr><td data-label="מה רואים">התמונה חלקה, אבל שחקנים קופצים, או שהפעולות שלך קורות באיחור</td><td data-label="כנראה">אינטרנט</td></tr>
+<tr><td data-label="מה רואים">ה-FPS יורד בזמן התקיעה</td><td data-label="כנראה">FPS נמוך</td></tr>
+<tr><td data-label="מה רואים">ה-FPS נשאר רגיל, והפינג קופץ</td><td data-label="כנראה">אינטרנט</td></tr>
+</table></div>
+<ul>
+<li>ב<b>בית</b> רואים את ה-FPS ואת הפינג בזמן משחק.</li>
+<li>FPS נמוך: הורד איכות גרפית או סגור תוכנות כבדות. אינטרנט מהיר יותר לא יעזור.</li>
+<li>אינטרנט: עצור הורדות בבית, התקרב לנתב או חבר כבל. הורדת גרפיקה לא תעזור.</li>
+<li>LootBox מודד פינג לנתב ול-1.1.1.1, לא לשרת של המשחק. פינג תקין אצלנו לא מוכיח שהשרת של המשחק תקין.</li>
+<li>לפעמים יש גם וגם. תקן דבר אחד, ובדוק שוב.</li>
+</ul>
+</div><div class="card"><h2>16. איך בודקים אם LootBox באמת עוזר לי</h2>
+<ul>
+<li>הפעל את LootBox, ופתח משחק. בלשונית <b>משחקים</b>, תחת &quot;מבחן הוגן&quot;, לחץ <b>התחלת מבחן</b> וחזור לשחק.</li>
+<li>המבחן מפעיל ומפסיק חלק מהעזרה לסירוגין, 12 סיבובים, ומודד את ה-FPS בכל אחד. זה לוקח בערך 9 דקות של משחק. הפסקות ותפריטים מאריכים אותו.</li>
+<li>עדיף להישאר באותה מפה. אם המפה מתחלפת, המבחן מתחיל מחדש, ואחרי כמה פעמים הוא נעצר.</li>
+<li>בסוף כתוב אם זה עזר, הפריע, או שאין הבדל ברור. הפרש קטן מטווח הטעות נחשב &quot;אין הבדל ברור&quot;.</li>
+<li>המבחן בודק רק מה שאפשר להחליף מהר, כמו עדיפויות והגדרות מעבד וכרטיס מסך. הקפאה או סגירה של תוכנות והגדרות של Windows לא נבדקות בו, והתוצאה אומרת את זה.</li>
+<li>אם המשחק הגיע למגבלת ה-FPS שלו, ייתכן שחלק מההפרש לא נראה.</li>
+<li>מבחן שנעצר באמצע לא נותן תוצאה.</li>
+<li>התוצאה נכונה למחשב שלך, למשחק הזה ולאותו זמן. היא לא הבטחה למשחק אחר.</li>
 </ul></div></section><section id="terms"><h1>תנאי שימוש ב-LootBox.AI</h1>
 <blockquote>
 <p><b>טיוטה.</b> עורך דין עוד לא בדק את המסמך. לא מוכרים את המוצר לפני בדיקה כזו.</p>
@@ -367,7 +414,7 @@ blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
 <div class="card"><h2>מי המוכר</h2>
 <ul>
 <li>שם: פרטי המוכר יפורסמו לפני תחילת המכירה</li>
-<li>דרך ליצור קשר: yonatan.shlomi2013@gmail.com</li>
+<li>דרך ליצור קשר: כתובת התמיכה שתפורסם באתר LootBox</li>
 <li>מספר עוסק או חברה: יפורסם לפני תחילת המכירה</li>
 <li>כתובת: יפורסם לפני תחילת המכירה</li>
 </ul>
@@ -394,7 +441,7 @@ blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
 </div><div class="card"><h2>ביטול והחזר כספי</h2>
 <ul>
 <li>תקופת ההחזר: 14 ימים מהקנייה או מקבלת אישור הקנייה, המאוחר מביניהם. החזר מלא ובלי דמי ביטול</li>
-<li>איך מבטלים: כותבים אל yonatan.shlomi2013@gmail.com. לא צריך להסביר למה.</li>
+<li>איך מבטלים: כותבים אל כתובת התמיכה שתפורסם באתר LootBox. לא צריך להסביר למה.</li>
 <li>הכסף חוזר בתוך 14 ימים מיום שקיבלנו את הודעת הביטול.</li>
 <li>אם המוצר פגום או לא מתאים למה שהובטח, לא נגבים דמי ביטול.</li>
 <li>אדם עם מוגבלות, אזרח ותיק ועולה חדש זכאים לפעמים לתקופת ביטול ארוכה יותר לפי החוק.</li>
@@ -415,16 +462,17 @@ blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
 <li>הגדרות Fortnite.</li>
 <li>כיבוי תוכנות שעולות עם Windows.</li>
 <li>הגדרת הנדידה של ה-Wi-Fi, אם ביקשת לתקן אותה.</li>
+<li>הבחירה של Windows להריץ את המשחק על כרטיס המסך החזק. אפשר לשנות אותה בהגדרות הגרפיקה של Windows.</li>
 </ul>
 </div><div class="card"><h2>קובץ ההגדרות של Fortnite</h2>
-<p>כשהעוזר נדלק ואחרי שהמשחק נסגר, LootBox עשוי לשנות לבד את <code dir="ltr">GameUserSettings.ini</code>:</p>
+<p>רק אם הפעלת את &quot;לתקן לבד את הגדרות Fortnite&quot; בלשונית &quot;משחקים&quot; (בהתקנה חדשה זה כבוי), LootBox עשוי לשנות את <code dir="ltr">GameUserSettings.ini</code> כשהעוזר נדלק ואחרי שהמשחק נסגר:</p>
 <ul>
 <li>להעלות את מגבלת ה-FPS לקצב הרענון של המסך.</li>
 <li>להחזיר מסך מלא ומצב Performance.</li>
 <li>לכבות VSync והאצת עכבר.</li>
-<li>להוריד איכות גרפית, כולל מרקמים, מ-Epic ל-High.</li>
+<li>להוריד איכות גרפית מ-Epic ל-High. מרקמים ורזולוציה לא משתנים.</li>
 </ul>
-<p>כדי להחזיר: פתח את ההגדרות בתוך Fortnite. כדי שזה לא יקרה שוב, קבע <code dir="ltr">keep_fps_uncapped</code> ל-<code dir="ltr">false</code> תחת <code dir="ltr">game</code> בקובץ <code dir="ltr">%ProgramData%\LootBoxAI\laws.json</code>.</p>
+<p>כדי להחזיר: פתח את ההגדרות בתוך Fortnite. כדי שזה לא יקרה שוב, כבה את &quot;לתקן לבד את הגדרות Fortnite&quot;.</p>
 </div><div class="card"><h2>משחקים מקוונים וחסימת חשבון</h2>
 <ul>
 <li>LootBox לא מזריק קוד למשחק, לא קורא את הזיכרון שלו ולא עוקף אנטי-צ&#x27;יט. הוא לא מקפיא שירותי אנטי-צ&#x27;יט שהוא מכיר.</li>
@@ -467,7 +515,7 @@ blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
   const bar = document.querySelector('.progress');
   const links = [...document.querySelectorAll('nav a[href^="#"]')];
   const sections = links.map(a => document.getElementById(a.hash.slice(1)));
-  let queued = false;
+  let queued = false, shown = -1;
   const nav = document.querySelector('nav');
   const measure = () => document.documentElement.style.setProperty('--bar-h', `${nav.offsetHeight + 8}px`);
   measure();
@@ -480,6 +528,11 @@ blockquote{border-inline-start-color:var(--fill);color:var(--dim)}
     let now = -1;
     sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .35) now = i; });
     if (room > 0 && scrollY >= room - 2) now = sections.length - 1;
+    if (now >= 0 && now !== shown && nav.scrollWidth > nav.clientWidth) {
+      const a = links[now].getBoundingClientRect(), n = nav.getBoundingClientRect();
+      nav.scrollBy({left: (a.left + a.right - n.left - n.right) / 2, behavior: 'instant'});
+    }
+    shown = now;
     links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };

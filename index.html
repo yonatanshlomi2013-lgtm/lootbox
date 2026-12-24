@@ -6,7 +6,7 @@
 <title>LootBox.AI | מדידה ואבחון ביצועי משחקים</title>
 <meta name="claude:search" content="דף הבית של LootBox.AI, עוזר משחקים ל-Windows. מסביר מה התוכנה מודדת ומשנה, מציג הדגמה של תאורת מקלדת, ועונה על שאלות נפוצות ועל פרטיות.">
 <meta name="theme-color" content="#0a1526">
-<meta name="description" content="LootBox.AI מודד ביצועי משחקים ב-Windows, מאבחן מגבלות ומפעיל שינויים הפיכים לפי חוקים שתבחר.">
+<meta name="description" content="LootBox.AI מודד ביצועי משחקים ב-Windows, מסביר מה מגביל אותם ומפעיל שינויים לפי חוקים שתבחר.">
 <style>
 /* One navy world: the same palette as the app (lootbox_ai/theme.py). */
 :root{
@@ -23,7 +23,8 @@
 }
 *{box-sizing:border-box}
 ::selection{background:#25507c;color:#fff}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg);scrollbar-color:var(--raised) var(--bg)}
+html{-webkit-text-size-adjust:100%;background:var(--bg);scrollbar-color:var(--raised) var(--bg)}
+html.glide{scroll-behavior:smooth}
 body{margin:0;color:var(--text);font:100%/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 svg,canvas{display:block}
@@ -57,13 +58,13 @@ main{overflow-x:clip}
 /* ---------- top bar ---------- */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;height:64px}
 .nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,20,35,.86);border-bottom:1px solid var(--line);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;transition:opacity .25s ease}
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;transition:opacity .12s ease}
 .nav.scrolled::before,.nav.open::before{opacity:1}
 .nav .wrap{height:100%;display:flex;align-items:center;gap:28px;position:relative}
-.brand{font-weight:700;font-size:1.15rem;display:flex;align-items:center;direction:ltr;border-radius:8px}
+.brand{min-height:44px;font-weight:700;font-size:1.15rem;display:flex;align-items:center;direction:ltr;border-radius:8px}
 .brand b{color:var(--accent);font-weight:700}
 .nav-links{display:flex;gap:8px;margin-inline-start:auto;font-size:.95rem;color:var(--dim)}
-.nav-links a{position:relative;padding:9px 11px;border-radius:10px;transition:color .15s ease,background-color .15s ease}
+.nav-links a{position:relative;padding:11px;border-radius:10px;transition:color .15s ease,background-color .15s ease}
 .nav-links a::after{content:"";position:absolute;inset:auto 11px 4px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .35s var(--out)}
 .nav-links a:hover{color:var(--text);background:rgba(26,52,82,.6)}
 .nav-links a[aria-current="location"]{color:var(--text)}
@@ -78,7 +79,7 @@ main{overflow-x:clip}
 .scroll-progress{position:fixed;inset:0 0 auto;height:3px;z-index:60;pointer-events:none;background:linear-gradient(270deg,var(--blue),var(--accent));transform:scaleX(0);transform-origin:right center}
 @media (max-width:760px){
   .menu-toggle{display:grid;margin-inline-start:auto}
-  .nav-links{display:none;position:absolute;inset:calc(100% + 8px) var(--gutter) auto;background:var(--card);border:1px solid var(--line-2);border-radius:18px;padding:8px;box-shadow:0 24px 60px rgba(2,8,16,.7);gap:2px;font-size:1.05rem}
+  .nav-links{display:none;max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px);overflow-y:auto;overscroll-behavior:contain;position:absolute;inset:calc(100% + 8px) var(--gutter) auto;background:var(--card);border:1px solid var(--line-2);border-radius:18px;padding:8px;box-shadow:0 24px 60px rgba(2,8,16,.7);gap:2px;font-size:1.05rem}
   .nav.open .nav-links{display:grid;transform-origin:top;animation:menu-in .28s var(--out)}
   .nav-links a{padding:12px 14px}
   .nav-links a[aria-current="location"]{background:var(--accent-soft)}
@@ -118,7 +119,7 @@ main{overflow-x:clip}
 .lb{font:700 clamp(2.4rem,6vw,4.2rem)/1 var(--font-big);letter-spacing:-.04em;direction:ltr;opacity:0}
 .gauge-num{font-family:var(--font-big);font-size:clamp(3rem,7vw,4.9rem);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;direction:ltr}
 .gauge-unit{color:#c3d3e3;font-size:.92rem;margin-top:2px}
-.gauge-state{margin:7px auto 0;font-size:.8rem;font-weight:650;color:var(--accent-2);background:#0b2a48;border-radius:99px;padding:2px 11px;width:max-content}
+.gauge-state{margin:7px auto 0;font-size:.86rem;font-weight:650;color:var(--accent-2);background:#0b2a48;border-radius:99px;padding:2px 11px;width:max-content}
 .lb,.read{transition:opacity .4s ease,transform .6s var(--out)}
 .stage.scanning .lb{opacity:1}
 .stage.scanning .read{opacity:0;transform:scale(.8)}
@@ -156,7 +157,7 @@ section{padding:clamp(40px,4.8vw,64px) 0;scroll-margin-top:52px}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media (max-width:860px){.grid-2{grid-template-columns:minmax(0,1fr)}}
 .card{display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px;padding:24px}
-.card .h3{padding-inline-end:36px}
+.card .h3{padding-inline-end:38px}
 .icon{grid-row:1/3;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
 .icon svg{width:28px;height:28px}
 .has-demo{grid-template-rows:auto auto 1fr}
@@ -182,11 +183,45 @@ section{padding:clamp(40px,4.8vw,64px) 0;scroll-margin-top:52px}
 .talk .ai{position:relative;align-self:flex-end;background:var(--card-2);border:1px solid var(--line);border-end-end-radius:4px}
 .wait{position:absolute;inset-inline-start:14px;top:16px;display:flex;gap:5px;opacity:0}
 .wait i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
-.card .demo-tag{margin:0 0 12px;font-size:.84rem;color:var(--dim)}
+.card .demo-tag{margin:0 0 12px;font-size:.88rem;color:var(--dim)}
 @media (max-width:480px){
   .card{padding:18px}.demo{padding:14px;margin-top:16px}.reads{flex-wrap:wrap;gap:6px 18px}.reads .big{flex-basis:100%}
   .demo .chips{gap:6px}.demo .chip{flex:1 1 auto;font-size:.86rem;padding:8px 10px}
 }
+/* ---------- the app itself, in real pictures ---------- */
+.shows{display:grid;gap:clamp(30px,4.6vw,60px)}
+.show{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px 44px;align-items:center}
+.show:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.show:nth-child(even) .shot{order:2}
+.shot{display:block;border:1px solid var(--line-2);border-radius:var(--radius-m);overflow:hidden;background:var(--deep);transition:border-color .2s ease}
+.shot:hover{border-color:var(--accent)}
+.shot img{display:block;width:100%;height:auto}
+.show ul,.more{margin:14px 0 0;padding:0 20px 0 0;color:var(--dim);line-height:1.65}
+.show li+li,.more li+li{margin-top:6px}
+.show b,.more b{color:var(--text);font-weight:650}
+.shot-note{margin:10px 0 0}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 44px}
+.more li+li{margin-top:0}
+@media (max-width:860px){.show,.show:nth-child(even),.more{grid-template-columns:minmax(0,1fr)}.show:nth-child(even) .shot{order:0}}
+
+/* ---------- the fair test, tried in the page ---------- */
+.fair{margin-top:clamp(30px,4.6vw,60px);border:1px solid var(--line-2);border-radius:var(--radius-l);background:linear-gradient(180deg,#10243c,#0a1729);padding:clamp(18px,3vw,34px)}
+.fair .lead{margin:8px 0 0}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,.8vw,10px);height:170px;margin:22px 0 8px;direction:rtl;border-bottom:1px solid var(--line-2)}
+.bars i{align-self:end;height:100%;border-radius:6px 6px 0 0;background:#48698a;transform:scaleY(var(--h,.04));transform-origin:bottom;transition:transform .5s var(--out)}
+.bars i.on{background:linear-gradient(var(--accent),var(--blue))}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;color:var(--dim);font-size:.9rem}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:#48698a;margin-inline-end:7px;vertical-align:-1px}
+.key span:first-child::before{background:var(--accent)}
+.fair .chips{margin-top:18px}
+.fair-says{min-height:3.4em;margin:18px 0 0;font-size:1.05rem}
+html:not(.js) .fair .bars,html:not(.js) .fair .chips,html:not(.js) .fair .key,html:not(.js) .fair-says{display:none}
+
+/* ---------- installing, one step after the other ---------- */
+.guide{margin:26px 0 0;padding:0;list-style:none;counter-reset:g;border-top:1px solid var(--line)}
+.guide li{counter-increment:g;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid var(--line);color:var(--dim);line-height:1.6}
+.guide li::before{content:counter(g);font:700 1.5rem/1.3 var(--font-big);color:var(--accent);text-align:center}
+.guide b{color:var(--text);font-weight:650}
 html:not(.js) .demo .chips,html:not(.js) .graph,html:not(.js) .pick,html:not(.js) .log-go{display:none}
 .js .reveal{opacity:0}
 .js .reveal.in{opacity:1}
@@ -219,7 +254,6 @@ html:not(.js) .demo .chips,html:not(.js) .graph,html:not(.js) .pick,html:not(.js
 .swatch:active::before{transform:scale(.88)}
 .swatch[aria-pressed="true"]::after{opacity:1;transform:none}
 .swatch:focus-visible{outline-offset:1px}
-@media (max-width:480px){.swatches{flex-wrap:nowrap;gap:0}.swatch{flex:1 1 0;width:auto;min-width:0}.swatch::before{width:24px;height:24px}.swatch::after{width:32px;height:32px}}
 
 /* ---------- device carousel ---------- */
 .carousel{position:relative;margin:30px calc(var(--gutter)*-.5) 0;padding:8px 0;overflow:hidden;touch-action:pan-y;cursor:grab;border-radius:16px;
@@ -315,7 +349,10 @@ html:not(.js) .demo .chips,html:not(.js) .graph,html:not(.js) .pick,html:not(.js
 .vault-row .section-head{margin:0}
 .vault{height:264px;width:100%}
 @media (pointer:coarse){.if-keys{display:none}}
-html:not(.js) .studio{display:none}
+html:not(.js) .studio,html:not(.js) .menu-toggle{display:none}
+html:not(.js) .nav{position:absolute}
+html:not(.js) .carousel{cursor:auto;-webkit-mask-image:none;mask-image:none}
+html:not(.js) .track{width:auto;flex-flow:row wrap;direction:rtl}
 .js-only{display:none}.js .js-only{display:block}
 @media (max-width:760px){.vault-row{grid-template-columns:minmax(0,1fr)}.vault{height:216px}}
 
@@ -331,10 +368,12 @@ html:not(.js) .studio{display:none}
 
 footer{padding:34px 0 46px;color:var(--dim);font-size:.92rem;border-top:1px solid var(--line);background:rgba(8,18,33,.7)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.tap{display:inline-block;padding-block:11px}
+footer .wrap{align-items:center}
 .legal{flex-basis:100%;text-wrap:pretty}
 
 /* ---------- cards that can be reordered ---------- */
-.drag-handle{position:absolute;z-index:3;top:12px;inset-inline-end:12px;width:36px;height:36px;display:grid;place-items:center;border:1px solid transparent;border-radius:10px;background:none;color:var(--faint);cursor:grab;
+.drag-handle{position:absolute;z-index:3;top:8px;inset-inline-end:8px;width:44px;height:44px;display:grid;place-items:center;border:1px solid transparent;border-radius:10px;background:none;color:var(--faint);cursor:grab;
   transition:background-color .18s ease,color .18s ease,scale .18s ease;touch-action:none}
 .drag-handle:hover{background:var(--raised);color:var(--text)}
 .drag-handle[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
@@ -345,6 +384,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .drag-source{display:none!important}
 .drag-ghost{position:fixed!important;margin:0;z-index:1000;pointer-events:none;border-color:var(--accent)!important;box-shadow:0 34px 80px rgba(2,8,16,.75);transition:none!important;will-change:translate}
 .reorder-live{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- on a phone: this is a Windows program; send yourself the link ---------- */
+.pc-only{display:none;margin:12px 0 0;color:var(--warn)}
+.on-phone .pc-only{display:block}
+@media (hover:none) and (pointer:coarse){.pc-only{display:block}}
+.to-pc{border:1px solid var(--line-2);border-radius:22px;padding:24px;width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;background:#10243c;color:var(--text)}
+.to-pc::backdrop{background:rgba(4,10,20,.78)}
+.to-pc p{margin:0 0 14px;color:var(--dim)}
+.to-pc .btn{width:100%;margin-bottom:10px}
+.to-pc input{width:100%;min-height:44px;margin-bottom:12px;padding:8px 12px;border:1px solid var(--line-2);border-radius:11px;background:var(--deep);color:var(--text);font:inherit;font-size:16px;direction:ltr}
+.to-pc .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.to-pc .row button{min-height:44px;border:0;padding:8px 0;background:none;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.to-pc[open]{animation:ask-in .35s var(--out)}
 
 /* The download question that make_online.py adds to the public copy: same world. */
 dialog#ask{background:#10243c;color:var(--text);border:1px solid var(--line-2)}
@@ -385,11 +437,11 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
     </button>
     <nav class="nav-links" id="siteNav" aria-label="ניווט">
       <a href="#what">מה הוא עושה</a>
+      <a href="#app">האפליקציה</a>
       <a href="#light">תאורה</a>
       <a href="#safe">בטיחות</a>
-      <a href="#start">איך מתחילים</a>
+      <a href="#start">התקנה</a>
       <a href="#faq">שאלות</a>
-      <a href="#privacy">פרטיות</a>
     </nav>
   </div>
 </header>
@@ -401,13 +453,14 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
       <div>
         <p class="eyebrow">עוזר משחקים ל-Windows 10/11</p>
         <h1 class="display">המחשב שלך.<br>מכוון למשחק.</h1>
-        <p class="lead">LootBox.AI מודד את המשחק בזמן אמת, מסביר מה מגביל את המחשב, ומפעיל שינויים לפי החוקים שלך. ביומן רואים מה זמני ומה נשאר.</p>
+        <p class="lead">LootBox.AI מודד את המשחק בזמן אמת, מסביר מה מגביל את המחשב, ומפעיל שינויים לפי החוקים שלך. שינויים זמניים חוזרים כשהמשחק נגמר, ויש גם שינויים שנשארים.</p>
         <div class="cta">
           <a class="btn btn-primary" href="https://yonatanshlomi2013-lgtm.github.io/lootbox/LootBox.AI.Setup.exe">הורדה ל-Windows</a>
           <a class="btn btn-ghost" href="#safe">למה זה בטוח</a>
         </div>
-        <p class="small" style="margin-top:12px">Windows 10/11 · התקנה לכל משתמשי המחשב · גרסה 2.9.0</p>
-        <p class="small" style="margin-top:6px">SHA-256: <span class="file" style="overflow-wrap:anywhere">17d64748e84bd8103fccb8c219a370ed0bc014a2b42be5f9bafc7e6d8955d4fe</span></p>
+        <p class="small pc-only">זו תוכנה למחשב עם Windows. בטלפון או בטאבלט היא לא תיפתח.</p>
+        <p class="small" style="margin-top:12px">נבדק על Windows 11, ועוד לא על Windows 10 · התקנה לכל משתמשי המחשב · גרסה 3.2.3</p>
+        <p class="small" style="margin-top:6px">SHA-256: <span class="file" style="overflow-wrap:anywhere">4c41278305bdd28dc5e592641dfbef82c1d0bd4f3bfa27655213d86d97ba61e5</span></p>
       </div>
       <div class="stage" id="stage" role="img" aria-label="הדמיה של סריקה עם מד FPS וארבעה מדדים, לא מדידה אמיתית">
         <canvas id="dial"></canvas>
@@ -442,13 +495,13 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
           <h3 class="h3">מראה מה קורה</h3>
           <p class="small">קורא FPS ממקור חיצוני נתמך ומסביר מה המספרים אומרים. כשאין נתונים, הוא לא מנחש.</p>
           <div class="demo" id="watch">
-            <p class="demo-tag">הדמיה. <span class="pick">בחר מצב וראה מה LootBox יסביר.</span></p>
+            <p class="demo-tag">הדמיה, לא מדידה אמיתית. <span class="pick">בחר מצב וראה מה LootBox יסביר.</span></p>
             <div class="reads"><span class="big"><b>168</b> FPS</span><span>מעבד <b>55%</b></span><span>כרטיס מסך <b>92%</b></span></div>
             <canvas class="graph" aria-hidden="true"></canvas>
             <div class="stack verdict">
-              <p class="on">מעל היעד. הכול טוב.</p>
-              <p>המעבד עמוס, והוא מה שמגביל את ה-FPS. כאן סגירת תוכנות ברקע עוזרת.</p>
-              <p>כרטיס המסך הוא מה שמגביל. סגירת תוכנות כמעט לא תעזור; אפשר להוריד איכות גרפית.</p>
+              <p class="on">מעל היעד שהוגדר בהדמיה. אין מה לשנות.</p>
+              <p>המעבד עמוס, והוא מה שמגביל את ה-FPS. כאן סגירת תוכנות ברקע יכולה לעזור.</p>
+              <p>כרטיס המסך הוא מה שמגביל. סגירת תוכנות כנראה לא תעזור. אפשר לנסות להוריד איכות גרפית.</p>
             </div>
             <div class="chips" role="group" aria-label="מצב המחשב בהדמיה">
               <button type="button" class="chip" aria-pressed="true">הכול טוב</button>
@@ -460,7 +513,7 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
         <article class="card has-demo reveal" data-sort-id="local-ai">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
           <h3 class="h3">AI בתוך המחשב</h3>
-          <p class="small">כותבים לו בעברית, גם בסלנג. המודל רץ אצלך אחרי הורדה חד-פעמית, ובקשות נפוצות עובדות גם בלעדיו.</p>
+          <p class="small">כותבים לו בעברית, והוא לא תמיד מבין. המודל רץ אצלך אחרי הורדה חד-פעמית, ובקשות נפוצות עובדות גם בלעדיו.</p>
           <div class="demo" id="chat">
             <p class="demo-tag">דוגמה לשיחה. הניסוח באפליקציה יכול להיות אחר.</p>
             <div class="stack talk">
@@ -477,7 +530,7 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
         </article>
         <article class="card reveal" data-sort-id="adapt">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></div>
-          <h3 class="h3">מתאים את עצמו</h3>
+          <h3 class="h3">פועל לפי חוקים</h3>
           <p class="small">החוקים קובעים מתי הוא פועל ובמה מותר לו לגעת. אפשר לקרוא ולערוך אותם.</p>
         </article>
         <article class="card reveal" data-sort-id="devices">
@@ -490,12 +543,85 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
     </div>
   </section>
 
+  <!-- THE APP -->
+  <section id="app">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">האפליקציה</p>
+        <h2 class="h2">ככה זה נראה אצלך.</h2>
+        <p class="lead">צילומי מסך אמיתיים מהאפליקציה. לחיצה על תמונה פותחת אותה בגדול.</p>
+      </div>
+      <div class="shows">
+        <article class="show reveal">
+          <a class="shot" href="media/home.webp" aria-label="הגדלת התמונה: מסך הבית עם סיכום אחרי משחק Fortnite"><img src="media/home.webp" width="1280" height="860" loading="lazy" decoding="async" alt="מסך הבית עם סיכום אחרי משחק Fortnite"></a>
+          <div><h3 class="h3">מסך בית שאומר מה קורה</h3>
+            <ul>
+              <li><b>כרטיס אחד:</b> אם הכול תקין, כמה FPS יש, ומה כדאי לעשות עכשיו.</li>
+              <li><b>אחרי כל משחק:</b> כמה זמן שיחקת, ה-FPS, מה הגביל הכי הרבה, וטיפ אחד. אם המעבד האט באמצע, גם את זה.</li>
+              <li><b>עצירה:</b> מחזירה את השינויים הזמניים.</li>
+            </ul>
+            <p class="small shot-note">המספרים בתמונה הם ממשחק Fortnite אמיתי במחשב הבדיקה.</p></div>
+        </article>
+        <article class="show reveal">
+          <a class="shot" href="media/games.webp" aria-label="הגדלת התמונה: מסך המשחקים עם מבחן הוגן ורשימת משחקים"><img src="media/games.webp" width="1280" height="860" loading="lazy" decoding="async" alt="מסך המשחקים עם מבחן הוגן ורשימת משחקים"></a>
+          <div><h3 class="h3">משחקים ותוצאות</h3>
+            <ul>
+              <li><b>43 משחקים ברשימה</b>, ואפשר להוסיף משחק בעצמך.</li>
+              <li><b>מפות של <bdi>Fortnite</bdi>:</b> כל מפה נמדדת לבד, כי מפה כבדה ומפה קלה הן לא אותו דבר.</li>
+              <li><b>יציאה ממסך מלא:</b> אם <bdi>Fortnite</bdi> עבר לחלון, <bdi>LootBox</bdi> אומר לך ומסביר איך חוזרים.</li>
+            </ul></div>
+        </article>
+        <article class="show reveal">
+          <a class="shot" href="media/chat.webp" aria-label="הגדלת התמונה: מסך הצ'אט עם שאלות לדוגמה"><img src="media/chat.webp" width="1280" height="860" loading="lazy" decoding="async" alt="מסך הצ'אט עם שאלות לדוגמה"></a>
+          <div><h3 class="h3">צ'אט בעברית</h3>
+            <ul>
+              <li><b>שואלים:</b> "מה מגביל אותי במשחק?" או "איזה שינויים עשית?"</li>
+              <li><b>מבקשים:</b> "תשחרר את ספוטיפיי", ורק היא חוזרת לפעול.</li>
+              <li><b>עוצרים:</b> בזמן תשובה כפתור השליחה הופך ל"עצור". גם Esc עובד.</li>
+            </ul></div>
+        </article>
+        <article class="show reveal">
+          <a class="shot" href="media/devices.webp" aria-label="הגדלת התמונה: מסך ציוד ותאורה עם מהירות עכבר"><img src="media/devices.webp" width="1280" height="860" loading="lazy" decoding="async" alt="מסך ציוד ותאורה עם מהירות עכבר"></a>
+          <div><h3 class="h3">עכבר, מקלדת ותאורה</h3>
+            <ul>
+              <li><b>מהירות עכבר למשחק:</b> חוזרת למה שהיה כשהמשחק נסגר.</li>
+              <li><b>מקש החלפה:</b> עובר בין שתי מהירויות בלחיצה.</li>
+              <li><b>תאורה שנשארת:</b> ב-ROCCAT Pyro האור ממשיך גם כשסוגרים את החלון.</li>
+            </ul></div>
+        </article>
+      </div>
+      <div class="fair reveal" id="fair">
+        <h3 class="h3">מבחן הוגן: זה באמת עוזר?</h3>
+        <p class="lead">באמצע משחק, LootBox מדליק ומכבה את העזרה שלו לסירוגין ומודד כל סיבוב. 12 סיבובים, בערך 9 דקות. אם אין הבדל ברור, הוא אומר את זה.</p>
+        <div class="bars" id="bars" role="img" aria-label="הדמיה של 12 סיבובים, לסירוגין עם העזרה ובלעדיה"></div>
+        <p class="key"><span>עם העזרה</span><span>בלי העזרה</span></p>
+        <div class="chips" id="fairPick" role="group" aria-label="מצב לדוגמה">
+          <button type="button" class="chip" data-gap="0" aria-pressed="false">מחשב שאין בו הבדל</button>
+          <button type="button" class="chip" data-gap="1" aria-pressed="false">מחשב שזה עוזר לו</button>
+          <button type="button" class="chip" data-gap="-1" aria-pressed="false">מחשב שזה מפריע לו</button>
+        </div>
+        <p class="fair-says" id="fairSays" role="status">בחר מחשב לדוגמה וראה איך המבחן מחליט.</p>
+        <p class="small" style="margin:0">הדמיה בלבד, עם גבהים מומצאים. התוצאה שלך תימדד במחשב שלך.</p>
+      </div>
+      <h3 class="h3 reveal" style="margin-top:clamp(30px,4.6vw,60px)">ועוד כמה דברים</h3>
+      <ul class="more reveal">
+        <li><b>שחזור באמצע משחק:</b> הכול חוזר, ו-LootBox לא משנה שוב דברים לבד עד סוף המשחק, אלא אם מבקשים.</li>
+        <li><b>תוכנות נגד רמאות וחנויות משחקים:</b> מוגנות מהקפאה, וגם משחק שני שפתוח ברקע.</li>
+        <li><b>הגדרות של <bdi>Fortnite</bdi>:</b> <bdi>LootBox</bdi> קורא אותן ומציע שינוי רק כשיש מה לשפר.</li>
+        <li><b>בדיקת מצב ודוח בעיה:</b> כפתור שבודק מה לא תקין, ודוח שנשמר אצלך.</li>
+        <li><b>עדכונים:</b> הורדה שנקטעה ממשיכה, ועדכון שנכשל מחזיר את הגרסה הקודמת.</li>
+        <li><b>עברית ואנגלית:</b> מחליפים שפה בתחתית התפריט.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FILMS -->
   <!-- LIGHT -->
   <section id="light" class="light">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">תאורה</p>
-        <h2 class="h2" data-words="turn">המקלדת שלך, בכל צבע.</h2>
+        <h2 class="h2" data-words="turn">צבעים ואפקטים למקלדת.</h2>
         <p class="lead">ההדגמה כאן פועלת בדפדפן. במחשב שלך, התמיכה תלויה בדגם המקלדת או העכבר.</p>
       </div>
       <div class="room">
@@ -524,13 +650,13 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
       <canvas class="spill js-only" id="spill" width="32" height="14" aria-hidden="true"></canvas>
       </div>
 
-      <div class="carousel reveal" id="carousel" aria-label="מכשירים נתמכים. אפשר לגרור או להשתמש בחצים" role="region" aria-roledescription="קרוסלה" tabindex="0">
+      <div class="carousel reveal" id="carousel" aria-label="מכשירים, ומה נבדק עליהם. אפשר לגרור או להשתמש בחצים" role="region" aria-roledescription="קרוסלה" tabindex="0">
         <div class="track" id="track">
           <article class="device"><span class="tag ok">נבדק על החומרה</span><h3 class="h3 ltr">ROCCAT Pyro</h3><p class="small">כל המצבים, צבע שני, מהירות, בהירות, וצביעה של קבוצות מקשים.</p></article>
           <article class="device"><span class="tag ok">נבדק על החומרה</span><h3 class="h3 ltr">Razer DeathAdder Essential</h3><p class="small">דולק, מהבהב או כבוי, וגם החלפת DPI במקש אחד.</p></article>
-          <article class="device"><span class="tag std">תמיכה לפי דגם</span><h3 class="h3">מכשירי Razer</h3><p class="small">התמיכה משתנה לפי הדגם והיכולת שהיצרן חושף. LootBox מציג מה זוהה ומה אפשר לשלוט בו.</p></article>
-          <article class="device"><span class="tag std">תלוי במכשיר</span><h3 class="h3">תאורה דינמית</h3><p class="small">תמיכה אפשרית במכשירים תואמים של Windows Dynamic Lighting; הזמינות תלויה במכשיר ובהגדרות Windows.</p></article>
-          <article class="device"><span class="tag std">מזוהה לבד</span><h3 class="h3">מחברים משהו חדש?</h3><p class="small">לוחצים "הפעלה", ו-LootBox מוצא אותו ואומר אם הוא נתמך.</p></article>
+          <article class="device"><span class="tag std">עוד לא נבדק על מכשיר</span><h3 class="h3">מכשירי Razer אחרים</h3><p class="small">התמיכה משתנה לפי הדגם והיכולת שהיצרן חושף. LootBox מציג מה זוהה ומה אפשר לשלוט בו.</p></article>
+          <article class="device"><span class="tag std">עוד לא נבדק על מכשיר</span><h3 class="h3">תאורה דינמית</h3><p class="small">תמיכה אפשרית במכשירים תואמים של Windows Dynamic Lighting; הזמינות תלויה במכשיר ובהגדרות Windows.</p></article>
+          <article class="device"><span class="tag std">סריקה</span><h3 class="h3">מחברים משהו חדש?</h3><p class="small">לוחצים "הפעלה", ו-LootBox מחפש אותו ואומר אם יש לו תמיכה.</p></article>
         </div>
       </div>
       <div class="dots" id="dots" aria-hidden="true"></div>
@@ -544,7 +670,7 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
       <div class="section-head reveal">
         <p class="eyebrow">בטיחות</p>
         <h2 class="h2" data-words="drop">שקוף, מקומי וניתן לבדיקה.</h2>
-        <p class="lead">כל שינוי נרשם ביומן. כשהמשחק נגמר, השינויים הזמניים חוזרים אחורה, ומה שקבוע מסומן בנפרד.</p>
+        <p class="lead">השינויים הזמניים נרשמים ביומן וחוזרים אחורה כשהמשחק נגמר. יש שינויים שנשארים, כמו הגדרות Fortnite.</p>
       </div>
         <div class="log reveal" id="log">
           <div class="log-head"><h3 class="h3">היומן (הדמיה)</h3>
@@ -579,10 +705,20 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
         <div class="rail" aria-hidden="true"><i></i><b></b></div>
         <div class="step reveal"><h3 class="h3">מתקינים ופותחים</h3><p class="small">מורידים ומפעילים את <span class="file">LootBox.AI.Setup.exe</span> ומאשרים את בקשת מנהל המערכת. המתקין יוצר קיצורים שפותחים את האפליקציה בלי חלון פקודות שחור.</p></div>
         <div class="step reveal"><h3 class="h3">בודקים תאימות</h3><p class="small">מריצים סריקה, בודקים שיש מקור FPS פעיל, ומעיינים בחוקים ובהגדרות לפני הפעלת העוזר.</p></div>
-        <div class="step reveal"><h3 class="h3">משווים תוצאות</h3><p class="small">משחקים, בודקים את המדידות והיומן, ומשחזרים או משנים חוקים לפי מה שבאמת עוזר במחשב שלך.</p></div>
+        <div class="step reveal"><h3 class="h3">משווים תוצאות</h3><p class="small">משחקים, בודקים את המדידות והיומן, ומשחזרים או משנים חוקים לפי מה שנמדד במחשב שלך.</p></div>
       </div>
-      <p class="small" style="margin-top:20px">לפני התקנה: <a href="help.html#trouble" class="link">פתרון תקלות</a> · <a href="help.html#av" class="link">מידע על אבטחה והתרעות אנטי-וירוס</a></p>
-      <p class="small" style="margin-top:10px;max-width:78ch">כדי לקבל FPS צריך מקור מדידה תואם, כמו <bdi>RivaTuner Statistics Server</bdi> או <bdi>Intel PresentMon</bdi>. <bdi>LootBox</bdi> לא מבטיח תוספת ביצועים: הוא מציג מדידות לפני ואחרי כאשר יש מספיק נתונים, והתוצאה תלויה במחשב, במשחק ובשינוי שאושר.</p>
+      <h3 class="h3 reveal" style="margin-top:clamp(30px,4vw,48px)">מדריך התקנה, שלב אחרי שלב</h3>
+      <ol class="guide reveal">
+        <li><span><b>מורידים</b> את <span class="file">LootBox.AI.Setup.exe</span> מהכפתור באתר הזה בלבד.</span></li>
+        <li><span><b>פותחים את הקובץ.</b> אם מופיע חלון כחול של Windows, לוחצים "מידע נוסף" ואז "הפעל בכל זאת". הוא מופיע כי הקובץ עוד לא חתום דיגיטלית.</span></li>
+        <li><span><b>מאשרים</b> את הבקשה של Windows, קוראים את תנאי השימוש ומסמנים שמסכימים.</span></li>
+        <li><span><b>לוחצים "הפעלה"</b> במסך הבית. LootBox סורק את המחשב ומתחיל לעקוב אחרי משחקים.</span></li>
+        <li><span><b>משחקים.</b> בסוף המשחק מחכה סיכום במסך הבית.</span></li>
+        <li><span><b>רוצים לדעת אם זה עוזר?</b> פותחים משחק, נכנסים ל"משחקים" ולוחצים "התחלת מבחן".</span></li>
+        <li><span><b>להסיר:</b> הגדרות Windows, "אפליקציות מותקנות", LootBox.AI, "הסר התקנה".</span></li>
+      </ol>
+      <p class="small" style="margin-top:12px">לפני התקנה: <a href="help.html#trouble" class="link tap">פתרון תקלות</a> · <a href="help.html#av" class="link tap">מידע על אבטחה והתרעות אנטי-וירוס</a></p>
+      <p class="small" style="margin-top:10px;max-width:78ch">כדי לקבל FPS צריך מקור מדידה. <bdi>Intel PresentMon</bdi> מצורף למתקין, ואיתו נבדקה המדידה. <bdi>RivaTuner</bdi> קיים בקוד, ועוד לא נבדק במשחק. <bdi>LootBox</bdi> לא מבטיח תוספת ביצועים: הוא מציג מדידות לפני ואחרי כאשר יש מספיק נתונים, והתוצאה תלויה במחשב, במשחק ובשינוי שאושר.</p>
     </div>
   </section>
   <!-- FAQ -->
@@ -593,13 +729,16 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
         <h2 class="h2" data-words="rise">לפני שמתקינים.</h2>
       </div>
       <div class="faq reveal">
-        <details><summary class="h3">זה יעלה לי את ה-FPS?</summary><p class="small">לפעמים, ואנחנו לא מבטיחים. LootBox מודד את המשחק, אומר מה מעכב אותו ומה כדאי לעשות. אם אין מה לשפר, הוא אומר גם את זה.</p></details>
+        <details><summary class="h3">זה יעלה לי את ה-FPS?</summary><p class="small">אי אפשר לדעת מראש, ואנחנו לא מבטיחים. LootBox מודד את המשחק ואומר מה כנראה מעכב אותו. במחשב הבדיקה שלנו, ב-Fortnite, לא מדדנו עלייה ב-FPS הממוצע. יש מחשבים שאין בהם מה לשפר, והמבחן ההוגן אומר לך את זה.</p></details>
+        <details><summary class="h3">אז מה כן יוצא לי מזה?</summary><p class="small">אתה יודע מה מגביל את המחשב, תוכנות כבדות ברקע יכולות להיות מוקפאות בזמן משחק, השינויים הזמניים חוזרים לבד, ויש שליטה בתאורה, בעכבר ובהגדרות בעברית ובמקום אחד.</p></details>
+        <details><summary class="h3">מה עוזר כשתוכנה כבר לא יכולה לעזור?</summary><p class="small">תלוי במה שמגביל. אם זה המעבד, לפעמים עוזר זיכרון שעובד בזוג: שני מקלות זהים במקום אחד. אם זה כרטיס המסך, מורידים איכות או רזולוציה. LootBox מראה מה מהם מגביל אצלך, לפני שקונים משהו.</p></details>
+        <details><summary class="h3">על כמה מחשבים זה נבדק?</summary><p class="small">על מחשב אחד בלבד: Windows 11, מעבד <bdi>Intel i7-12700F</bdi>, כרטיס מסך <bdi>NVIDIA GTX 1650</bdi> וזיכרון של <bdi>16GB</bdi>. במחשב אחר התוצאה יכולה להיות שונה, ויש דברים שעלולים לא לעבוד. כרטיסי מסך של <bdi>AMD</bdi> ו-<bdi>Intel</bdi> עוד לא נבדקו.</p></details>
         <details><summary class="h3">Windows או האנטי-וירוס מזהירים. זה בסדר?</summary><p class="small">הקובץ עוד לא חתום דיגיטלית, ולכן יכולה להופיע אזהרה. אל תכבה את האנטי-וירוס. בדוק שה-SHA-256 של הקובץ זהה לערך שבאתר, ואם הוא שונה אל תפעיל אותו.</p></details>
-        <details><summary class="h3">מה קורה כשאני עוצר?</summary><p class="small">שינויים זמניים, כמו עדיפויות והקפאת אפליקציות, חוזרים למה שהיה. פעולות קבועות, כמו כיבוי תוכנה שעולה עם Windows, מסומנות בנפרד וחוזרים מהן ידנית.</p></details>
-        <details><summary class="h3">באילו משחקים זה נבדק?</summary><p class="small">במשחק אמיתי נבדקו עד עכשיו Fortnite ו-Minecraft Java. משחקים נוספים מזוהים לפי שם, ועוד לא נבדקו במשחק.</p></details>
+        <details><summary class="h3">מה קורה כשאני עוצר?</summary><p class="small">שינויים זמניים, כמו עדיפויות והקפאת אפליקציות, חוזרים למה שהיה. שינויים קבועים, כמו הגדרות Fortnite או כיבוי תוכנה שעולה עם Windows, נשארים, ומחזירים אותם ידנית.</p></details>
+        <details><summary class="h3">באילו משחקים זה נבדק?</summary><p class="small">במשחק אמיתי נבדקו עד עכשיו Fortnite ו-Minecraft Java, על מחשב אחד. משחקים נוספים מזוהים לפי שם, ועוד לא נבדקו במשחק.</p></details>
         <details><summary class="h3">המקלדת שלי תעבוד?</summary><p class="small">על מכשיר אמיתי נבדקו ROCCAT Pyro ו-Razer DeathAdder Essential. ציוד אחר של <bdi>Razer</bdi>, <bdi>Logitech</bdi>, <bdi>SteelSeries</bdi> ו-Corsair קיים בקוד, ועוד לא נבדק על מכשיר.</p></details>
         <details><summary class="h3">אפשר להיחסם במשחק?</summary><p class="small">אנחנו לא יכולים להבטיח שלא. LootBox לא מזריק קוד ולא עוקף אנטי-צ'יט, אבל הוא מקפיא תוכנות אחרות, משנה את עדיפות המשחק ויכול לערוך את קובץ ההגדרות של Fortnite. אף מפעיל משחקים לא אישר אותו. כדאי לקרוא את כללי המשחק לפני השימוש.</p></details>
-        <details><summary class="h3">צריך אינטרנט?</summary><p class="small">למדידה ולשינויים לא. אינטרנט צריך להורדת מודל AI, לעדכונים, ולצ'אט של Claude אם תחבר מפתח משלך.</p></details>
+        <details><summary class="h3">צריך אינטרנט?</summary><p class="small">למדידת FPS ולשינויים לא. אינטרנט צריך לבדיקת פינג, להורדת מודל AI, לעדכונים, ולצ'אט של Claude אם תחבר מפתח משלך.</p></details>
       </div>
     </div>
   </section>
@@ -615,8 +754,8 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
       <canvas class="vault" id="vault" aria-hidden="true"></canvas>
       </div>
       <div class="steps plain">
-        <div class="step reveal"><h3 class="h3">מה נשמר</h3><p class="small">הגדרות, תוצאות משחקים, שיחות ורשימת התוכנות המותקנות. הכול נשמר במחשב שלך.</p></div>
-        <div class="step reveal"><h3 class="h3">מה יוצא לרשת</h3><p class="small">בדיקת עדכון, הורדת מודל כשאתה לוחץ, ופינג לנתב ול-1.1.1.1 כדי למדוד את החיבור. הודעות צ'אט יוצאות ל-Anthropic רק אם חיברת מפתח Claude.</p></div>
+        <div class="step reveal"><h3 class="h3">מה נשמר</h3><p class="small">הגדרות, תוצאות משחקים, שיחות ורשימת התוכנות המותקנות. הם נשמרים במחשב שלך.</p></div>
+        <div class="step reveal"><h3 class="h3">מה יוצא לרשת</h3><p class="small">בדיקת עדכון, הורדת עדכון או מודל כשאתה לוחץ, ופינג לנתב ול-1.1.1.1 כדי למדוד את החיבור. הודעות צ'אט יוצאות ל-Anthropic רק אם חיברת מפתח Claude.</p></div>
         <div class="step reveal"><h3 class="h3">מה לא נשלח</h3><p class="small">אין טלמטריה ואין חשבון. גם דוח בעיה נשמר אצלך, ואתה מחליט אם לשלוח אותו.</p></div>
       </div>
       <p class="small" style="margin-top:20px">הפירוט המלא נמצא באפליקציה, במסך הבית, בכפתור "עזרה ופרטיות".</p>
@@ -642,13 +781,55 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
 
 <footer>
   <div class="wrap">
-    <span class="ltr">LootBox.AI 2.9.0</span>
-    <span><bdi>Windows 10/11</bdi> · <bdi>AI</bdi> מקומי לאחר הורדת מודל · המדידות משתנות לפי המחשב והמשחק</span>
-    <a class="link" href="help.html#terms">תנאי שימוש</a>
+    <span class="ltr">LootBox.AI 3.2.3</span>
+    <span>נבדק על <bdi>Windows 11</bdi>, במחשב אחד · <bdi>AI</bdi> מקומי לאחר הורדת מודל · המדידות משתנות לפי המחשב והמשחק</span>
+    <a class="link tap" href="help.html#terms">תנאי שימוש</a>
+    <a class="link tap" href="#privacy">פרטיות</a>
     <span class="legal">מוצר עצמאי. לא קשור ל-<bdi>Epic Games</bdi>, <bdi>Mojang</bdi>, <bdi>Microsoft</bdi>, <bdi>Razer</bdi>, <bdi>ROCCAT</bdi> או <bdi>Anthropic</bdi>, ולא אושר על ידן. אין כאן הימורים או תיבות הפתעה.</span>
     <span class="legal ltr" lang="en">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</span>
   </div>
 </footer>
+
+<dialog class="to-pc" id="toPc" aria-labelledby="toPcTitle">
+  <h2 class="h3" id="toPcTitle">זו תוכנה למחשב עם Windows</h2>
+  <p>בטלפון או בטאבלט היא לא תיפתח. שלח לעצמך את הקישור לדף הזה, ופתח אותו במחשב.</p>
+  <button type="button" class="btn btn-primary" id="toPcSend">שלח לעצמי את הקישור</button>
+  <input id="toPcLink" type="text" readonly aria-label="הקישור לדף הזה">
+  <button type="button" class="btn btn-ghost" id="toPcCopy">העתק את הקישור</button>
+  <p class="small" id="toPcSaid" role="status"></p>
+  <div class="row"><a class="link tap" id="toPcFile">להוריד בכל זאת</a><button type="button" id="toPcClose">סגירה</button></div>
+</dialog>
+<script>
+/* On a phone the download button first says what the file is. Nothing is sent
+   from here: the phone's own share sheet or mail opens, and the person picks. */
+{
+  const agent = navigator.userAgent, box = document.getElementById('toPc');
+  const onPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+  if (onPhone && box.showModal) {
+    document.documentElement.classList.add('on-phone');
+    const link = document.getElementById('toPcLink'), said = document.getElementById('toPcSaid'), file = document.getElementById('toPcFile');
+    const here = link.value = location.href.split(/[?#]/)[0];
+    document.querySelectorAll('.cta a.btn-primary').forEach(a => a.addEventListener('click', e => {
+      if (a.getAttribute('href').startsWith('#')) return;            // no file to download yet
+      e.preventDefault(); e.stopImmediatePropagation();              // before the public copy's own question
+      file.href = a.href; if (a.hasAttribute('download')) file.download = a.download;
+      said.textContent = ''; box.showModal();
+    }));
+    const mail = () => { location.href = 'mailto:?subject=' + encodeURIComponent('LootBox.AI למחשב') + '&body=' + encodeURIComponent(here); };
+    document.getElementById('toPcSend').addEventListener('click', () => {
+      if (!navigator.share) { mail(); return; }
+      navigator.share({ title: 'LootBox.AI', url: here }).catch(e => { if (e.name !== 'AbortError') mail(); });
+    });
+    document.getElementById('toPcCopy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(here); said.textContent = 'הקישור הועתק. הדבק אותו בהודעה לעצמך.'; }
+      catch { link.focus(); link.select(); said.textContent = 'הקישור מסומן. לחץ עליו ובחר "העתקה".'; }
+    });
+    document.getElementById('toPcClose').addEventListener('click', () => box.close());
+    file.addEventListener('click', () => setTimeout(() => box.close(), 300));
+    box.addEventListener('click', e => { if (e.target === box && e.detail < 2) box.close(); });
+  }
+}
+</script>
 
 <script>
 (() => {
@@ -716,6 +897,23 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
     progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  /* A link inside the page: a far part is reached at once, and only the last bit glides. */
+  const page = document.documentElement;
+  const land = (part, glide) => {
+    if (part.matches('section')) document.querySelectorAll('.reveal:not(.in)').forEach(el => { if (part.contains(el)) el.classList.add('in'); });
+    const far = part.getBoundingClientRect().top, near = innerHeight * .35;
+    page.classList.remove('glide');
+    if (Math.abs(far) > innerHeight) scrollBy(0, far - Math.sign(far) * near);
+    if (glide) { page.classList.add('glide'); getComputedStyle(page).scrollBehavior; }
+  };
+  addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || link.hash.length < 2 || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const part = document.getElementById(link.hash.slice(1));
+    if (part) land(part, !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  });
+  addEventListener('wheel', () => page.classList.remove('glide'), { passive: true });
+  addEventListener('scrollend', () => page.classList.remove('glide'));   // back and forward do not glide
   const navLinks = [...siteNav.querySelectorAll('a[href^="#"]')];
   const sectionObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -779,45 +977,51 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
     return [...el.querySelectorAll('.w>span')];
   };
   const say = (list, how, gap, delay = 0) => list.forEach((w, i) =>
-    w.animate(ARRIVE[how], { duration: 900, delay: delay + i * gap, easing: OUT, fill: 'backwards' }));
+    w.animate(ARRIVE[how], { duration: 520, delay: delay + i * gap, easing: OUT, fill: 'backwards' }));
 
   /* ---------- drawings that draw themselves ---------- */
   const strokes = el => [...el.querySelectorAll('.icon svg *,.tick path')];
   strokes(document).forEach(s => s.setAttribute('pathLength', '1'));
   const sketch = (el, delay = 0) => { if (!reduce) strokes(el).forEach((s, i) => s.animate(
     [{ strokeDasharray: '1 1', strokeDashoffset: 1, opacity: 0 }, { opacity: 1, offset: .12 }, { strokeDasharray: '1 1', strokeDashoffset: 0, opacity: 1 }],
-    { duration: 850, delay: delay + i * 70, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'backwards' })); };
+    { duration: 520, delay: delay + i * 40, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'backwards' })); };
 
   /* ---------- how each group comes in ---------- */
   function enter(el) {
     const kin = [...el.parentElement.children].filter(c => c.classList.contains('reveal')), i = Math.max(0, kin.indexOf(el));
     const go = (from, duration, delay = 0) => el.animate([from, { opacity: 1, transform: 'none' }], { duration, delay, easing: OUT, fill: 'backwards' });
     if (el.matches('.section-head')) {
-      const h = el.querySelector('.h2'); say(words(h), h.dataset.words || 'rise', 85);
-      el.querySelectorAll('.eyebrow,.lead').forEach((p, n) => p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, delay: n * 320, fill: 'backwards' }));
+      const h = el.querySelector('.h2'); say(words(h), h.dataset.words || 'rise', 35);
+      el.querySelectorAll('.eyebrow,.lead').forEach((p, n) => p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: n * 70, fill: 'backwards' }));
     } else if (el.matches('.card')) {              // dealt from one pile
       const r = el.getBoundingClientRect(), p = el.parentElement.getBoundingClientRect();
-      go({ opacity: 0, transform: `translate(${(p.left + p.width / 2 - r.left - r.width / 2) * .85}px,70px) rotate(${i % 2 ? -7 : 7}deg) scale(.86)` }, 1000, i % 2 * 110);
-      sketch(el, 380 + i % 2 * 130);
+      go({ opacity: 0, transform: `translate(${(p.left + p.width / 2 - r.left - r.width / 2) * .3}px,36px) rotate(${i % 2 ? -2 : 2}deg) scale(.96)` }, 560, i % 2 * 60);
+      sketch(el, 140 + i % 2 * 60);
     } else if (el.matches('.studio')) {            // tips up towards you
-      go({ opacity: 0, transform: 'perspective(1100px) rotateX(38deg) translateY(90px) scale(.93)' }, 1300);
+      go({ opacity: 0, transform: 'perspective(1100px) rotateX(12deg) translateY(40px) scale(.98)' }, 640);
     } else if (el.matches('.safe')) {              // checked when the beam gets there
-      const at = Math.floor(i / (innerWidth > 760 ? 2 : 1)) * 330 + 160;
-      go({ opacity: .0, transform: 'none' }, 380, at); sketch(el, at + 120);
+      const at = Math.floor(i / (innerWidth > 760 ? 2 : 1)) * 70 + 40;
+      go({ opacity: 0, transform: 'none' }, 320, at); sketch(el, at + 60);
     } else if (el.matches('.step')) {
-      go({ opacity: 0, transform: `perspective(900px) rotateY(${el.closest('.path') ? 42 : -24}deg) translateX(-40px)` }, 1000, i * 120);
-    } else go({ opacity: 0, transform: 'translateY(24px)' }, 800);
+      go({ opacity: 0, transform: `perspective(900px) rotateY(${el.closest('.path') ? 14 : -10}deg) translateX(-24px)` }, 560, i * 60);
+    } else go({ opacity: 0, transform: 'translateY(20px)' }, 480);
   }
   if (!reduce) {
-    const h1 = words(document.querySelector('.display'));
-    say(h1, 'rise', 110, 80);
-    document.querySelectorAll('.hero .eyebrow,.hero .lead,.cta,.cta+.small').forEach((el, i) =>
-      el.animate([{ opacity: 0, transform: 'translateX(26px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: i ? 430 + i * 110 : 0, easing: OUT, fill: 'backwards' }));
-    const show = el => { if (el.classList.contains('in')) return; io.unobserve(el); el.classList.add('in'); enter(el); };
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(e.target); }), { rootMargin: '0px 0px -10% 0px' });
-    // A very fast scroll can jump over a panel: once it rests, nothing above stays hidden.
-    let rest = 0;
-    addEventListener('scroll', () => { clearTimeout(rest); rest = setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < innerHeight * .9) show(el); }), 140); }, { passive: true });
+    // The opening text does not move in: it is there from the first moment.
+    // A panel moves in only when it comes up from the bottom edge in ordinary scrolling.
+    // After a jump or a fast scroll it is simply there: a blank screen is never shown.
+    let lastY = scrollY, lastT = performance.now(), fast = true;
+    const show = (el, still) => { if (el.classList.contains('in')) return; io.unobserve(el); el.classList.add('in'); if (!still) enter(el); };
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting || e.boundingClientRect.top < 0) show(e.target, fast || e.boundingClientRect.top < innerHeight * .55);
+    }), { rootMargin: '0px 0px -4% 0px' });
+    addEventListener('scroll', () => {
+      const now = performance.now(), gone = Math.abs(scrollY - lastY);
+      fast = gone > innerHeight * .5 || gone / Math.max(8, now - lastT) > 2.5;
+      lastY = scrollY; lastT = now;
+      if (fast) document.querySelectorAll('.reveal:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < innerHeight * 1.5) show(el, true); });
+    }, { passive: true });
+    setTimeout(() => { fast = false; }, 400);
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     const beam = document.querySelector('.beam');
     new IntersectionObserver((es, me) => {
@@ -1402,6 +1606,36 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
   });
   addEventListener('resize', () => { look(); pos.set(Math.min(pos.target, maxX())); });
 })();
+
+/* Films: only one plays at a time. */
+
+/* The fair test, tried with invented numbers but the app's own rule:
+   six pairs, and a verdict only when the gap is bigger than the noise. */
+{
+  const bars = document.getElementById('bars'), says = document.getElementById('fairSays');
+  const picks = [...document.querySelectorAll('#fairPick .chip')], sum = a => a.reduce((x, y) => x + y, 0);
+  bars.innerHTML = Array.from({length: 12}, (_v, i) => `<i${i % 2 ? '' : ' class="on"'}></i>`).join('');
+  const rounds = [...bars.children];
+  let timers = [];
+  picks.forEach(chip => chip.addEventListener('click', () => {
+    timers.forEach(clearTimeout); timers = [];
+    picks.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+    const gap = Number(chip.dataset.gap) * 9, noise = [2.1, -1.7, .6, -2.4, 1.9, -.8, 1.2, 2.2, -1.5, .3, -2, 1.4];
+    const fps = noise.map((n, i) => 100 + n * 1.3 + (i % 2 ? 0 : gap));
+    const base = sum(fps.filter((_f, i) => i % 2)) / 6;
+    const diffs = [0, 2, 4, 6, 8, 10].map(i => (fps[i] - fps[i + 1]) / base * 100), mean = sum(diffs) / 6;
+    const margin = 2.571 * Math.sqrt(sum(diffs.map(d => (d - mean) ** 2)) / 5 / 6);
+    const sure = Math.abs(mean) >= 2 && Math.abs(mean) > margin;
+    rounds.forEach(r => r.style.setProperty('--h', .04));
+    says.textContent = 'מודד...';
+    const step = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 170;
+    rounds.forEach((r, i) => timers.push(setTimeout(() => r.style.setProperty('--h', (fps[i] - 70) / 45), step * (i + 1))));
+    timers.push(setTimeout(() => { says.textContent = !sure
+      ? 'התוצאה: אין הבדל ברור. ההפרש קטן מהשינויים הרגילים בין סיבוב לסיבוב.'
+      : mean > 0 ? 'התוצאה: העזרה עזרה. ההפרש גדול מהשינויים הרגילים בין סיבוב לסיבוב.'
+      : 'התוצאה: העזרה הפריעה. במצב כזה עדיף לשחק בלעדיה.'; }, step * 14));
+  }));
+}
 </script>
 
 <style>
@@ -1417,7 +1651,7 @@ font:inherit;text-align:right;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 </style>
 <dialog id="ask" dir="rtl" aria-labelledby="ask-title">
   <h2 id="ask-title">להוריד את LootBox.AI?</h2>
-  <p>גרסה 2.9.0 ל-Windows 10/11. גודל הקובץ: <span dir="ltr" style="white-space:nowrap">49 MB</span>.</p>
+  <p>גרסה 3.2.3 ל-Windows 10/11. גודל הקובץ: <span dir="ltr" style="white-space:nowrap">49 MB</span>.</p>
   <ol>
     <li>אחרי ההורדה פותחים את <span dir="ltr">LootBox.AI.Setup.exe</span>.</li>
     <li>Windows עלול להזהיר, כי הקובץ עוד לא חתום דיגיטלית. המשך רק אם הורדת אותו מהאתר הזה.</li>
