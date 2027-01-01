@@ -6,7 +6,7 @@
 <title>LootBox.AI | מדידה ואבחון ביצועי משחקים</title>
 <meta name="claude:search" content="דף הבית של LootBox.AI, עוזר משחקים ל-Windows. מסביר מה התוכנה מודדת ומשנה, מציג הדגמה של תאורת מקלדת, ועונה על שאלות נפוצות ועל פרטיות.">
 <meta name="theme-color" content="#0a1526">
-<meta name="description" content="LootBox.AI מודד ביצועי משחקים ב-Windows, מסביר מה מגביל אותם ומפעיל שינויים לפי חוקים שתבחר.">
+<meta name="description" content="LootBox.AI מודד ביצועי משחקים ב-Windows, מסביר מה מגביל אותם ומקפיא תוכנות כבדות ברקע לפי חוקים שתבחר. לא מבטיח יותר FPS.">
 <style>
 /* One navy world: the same palette as the app (lootbox_ai/theme.py). */
 :root{
@@ -54,6 +54,9 @@ main{overflow-x:clip}
 .link:hover{color:#fff}
 .w{display:inline-block;overflow:hidden;overflow:clip;overflow-clip-margin:.18em;vertical-align:bottom;perspective:500px}
 .w>span{display:inline-block}
+
+.skip{position:fixed;top:10px;right:18px;z-index:70;padding:11px 18px;border-radius:12px;background:var(--accent);color:var(--ink);font-weight:650;transform:translateY(-80px)}
+.skip:focus{transform:none}
 
 /* ---------- top bar ---------- */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;height:64px}
@@ -110,6 +113,8 @@ main{overflow-x:clip}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:center}
 .hero-grid>*{min-width:0}
 .hero .lead{margin-top:20px}
+.promise{margin:14px 0 0;color:var(--dim);line-height:1.6;max-width:48ch}
+.promise b{color:var(--warn);font-weight:650}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .stage{position:relative;width:100%;max-width:520px;aspect-ratio:1;margin-inline:auto;perspective:1000px;touch-action:pan-y;cursor:pointer}
 .stage canvas{position:absolute;left:-14%;top:-14%;width:128%;height:128%;will-change:transform;pointer-events:none}
@@ -429,6 +434,7 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
 <div class="sky" aria-hidden="true"><i></i><i></i></div>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<a class="skip" href="#what">דילוג לתוכן</a>
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="LootBox.AI">LootBox<b>.AI</b></a>
@@ -451,16 +457,17 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">עוזר משחקים ל-Windows 10/11</p>
+        <p class="eyebrow">למי שמשחק במחשב עם Windows</p>
         <h1 class="display">המחשב שלך.<br>מכוון למשחק.</h1>
-        <p class="lead">LootBox.AI מודד את המשחק בזמן אמת, מסביר מה מגביל את המחשב, ומפעיל שינויים לפי החוקים שלך. שינויים זמניים חוזרים כשהמשחק נגמר, ויש גם שינויים שנשארים.</p>
+        <p class="lead">LootBox.AI מראה מה מגביל את המחשב בזמן משחק, ויכול להקפיא תוכנות כבדות ברקע עד שהמשחק נגמר.</p>
+        <p class="promise"><b>לא מבטיח יותר FPS.</b> במחשב הבדיקה שלנו לא מדדנו עלייה.</p>
         <div class="cta">
           <a class="btn btn-primary" href="https://yonatanshlomi2013-lgtm.github.io/lootbox/LootBox.AI.Setup.exe">הורדה ל-Windows</a>
-          <a class="btn btn-ghost" href="#safe">למה זה בטוח</a>
+          <a class="btn btn-ghost" href="#safe">מה הוא משנה במחשב</a>
         </div>
         <p class="small pc-only">זו תוכנה למחשב עם Windows. בטלפון או בטאבלט היא לא תיפתח.</p>
-        <p class="small" style="margin-top:12px">נבדק על Windows 11, ועוד לא על Windows 10 · התקנה לכל משתמשי המחשב · גרסה 3.2.3</p>
-        <p class="small" style="margin-top:6px">SHA-256: <span class="file" style="overflow-wrap:anywhere">4c41278305bdd28dc5e592641dfbef82c1d0bd4f3bfa27655213d86d97ba61e5</span></p>
+        <p class="small" style="margin-top:12px">נבדק על Windows 11, ועוד לא על Windows 10 · צריך אישור מנהל · הקובץ עוד לא חתום דיגיטלית · גרסה 4.0.0</p>
+        <p class="small" style="margin-top:6px">SHA-256: <span class="file" style="overflow-wrap:anywhere">340f54c1bae3387171b3790f17885d34f8f25c3af0af140907a399114cb1aaf7</span></p>
       </div>
       <div class="stage" id="stage" role="img" aria-label="הדמיה של סריקה עם מד FPS וארבעה מדדים, לא מדידה אמיתית">
         <canvas id="dial"></canvas>
@@ -513,7 +520,7 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
         <article class="card has-demo reveal" data-sort-id="local-ai">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
           <h3 class="h3">AI בתוך המחשב</h3>
-          <p class="small">כותבים לו בעברית, והוא לא תמיד מבין. המודל רץ אצלך אחרי הורדה חד-פעמית, ובקשות נפוצות עובדות גם בלעדיו.</p>
+          <p class="small">כותבים לו בעברית, והוא לא תמיד מבין. המודל רץ אצלך אחרי הורדה חד-פעמית של 2.5 עד 15 <bdi>GB</bdi>, לפי המחשב. בקשות נפוצות עובדות גם בלעדיו.</p>
           <div class="demo" id="chat">
             <p class="demo-tag">דוגמה לשיחה. הניסוח באפליקציה יכול להיות אחר.</p>
             <div class="stack talk">
@@ -549,50 +556,61 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
       <div class="section-head reveal">
         <p class="eyebrow">האפליקציה</p>
         <h2 class="h2">ככה זה נראה אצלך.</h2>
-        <p class="lead">צילומי מסך אמיתיים מהאפליקציה. לחיצה על תמונה פותחת אותה בגדול.</p>
+        <p class="lead">צילומי מסך מהאפליקציה, עם נתונים לדוגמה. לחיצה על תמונה פותחת אותה בגדול.</p>
       </div>
       <div class="shows">
         <article class="show reveal">
-          <a class="shot" href="media/home.webp" aria-label="הגדלת התמונה: מסך הבית עם סיכום אחרי משחק Fortnite"><img src="media/home.webp" width="1280" height="860" loading="lazy" decoding="async" alt="מסך הבית עם סיכום אחרי משחק Fortnite"></a>
-          <div><h3 class="h3">מסך בית שאומר מה קורה</h3>
+          <a class="shot" href="media/home.webp" aria-label="הגדלת התמונה: מסך הבית אחרי משחק: כמה פעמים המשחק נתקע ומה קרה באותו זמן"><img src="media/home.webp" width="1280" height="860" loading="lazy" decoding="async" alt="מסך הבית אחרי משחק: כמה פעמים המשחק נתקע ומה קרה באותו זמן"></a>
+          <div><h3 class="h3">המשחק נתקע? רואים מה קרה באותו זמן</h3>
             <ul>
-              <li><b>כרטיס אחד:</b> אם הכול תקין, כמה FPS יש, ומה כדאי לעשות עכשיו.</li>
-              <li><b>אחרי כל משחק:</b> כמה זמן שיחקת, ה-FPS, מה הגביל הכי הרבה, וטיפ אחד. אם המעבד האט באמצע, גם את זה.</li>
-              <li><b>עצירה:</b> מחזירה את השינויים הזמניים.</li>
-            </ul>
-            <p class="small shot-note">המספרים בתמונה הם ממשחק Fortnite אמיתי במחשב הבדיקה.</p></div>
-        </article>
-        <article class="show reveal">
-          <a class="shot" href="media/games.webp" aria-label="הגדלת התמונה: מסך המשחקים עם מבחן הוגן ורשימת משחקים"><img src="media/games.webp" width="1280" height="860" loading="lazy" decoding="async" alt="מסך המשחקים עם מבחן הוגן ורשימת משחקים"></a>
-          <div><h3 class="h3">משחקים ותוצאות</h3>
-            <ul>
-              <li><b>43 משחקים ברשימה</b>, ואפשר להוסיף משחק בעצמך.</li>
-              <li><b>מפות של <bdi>Fortnite</bdi>:</b> כל מפה נמדדת לבד, כי מפה כבדה ומפה קלה הן לא אותו דבר.</li>
-              <li><b>יציאה ממסך מלא:</b> אם <bdi>Fortnite</bdi> עבר לחלון, <bdi>LootBox</bdi> אומר לך ומסביר איך חוזרים.</li>
+              <li><b>אחרי כל משחק:</b> כמה זמן שיחקת, ה-FPS, ומה הגביל הכי הרבה.</li>
+              <li><b>תקיעות:</b> כמה היו, ומה המחשב עשה באותם רגעים. זה לא תמיד הסיבה, ולכן כתוב "באותו זמן".</li>
+              <li><b>אין סיבה ברורה?</b> כתוב שאין. LootBox לא מנחש.</li>
             </ul></div>
         </article>
         <article class="show reveal">
-          <a class="shot" href="media/chat.webp" aria-label="הגדלת התמונה: מסך הצ'אט עם שאלות לדוגמה"><img src="media/chat.webp" width="1280" height="860" loading="lazy" decoding="async" alt="מסך הצ'אט עם שאלות לדוגמה"></a>
+          <a class="shot" href="media/games.webp" aria-label="הגדלת התמונה: מסך המשחקים עם גרף של המשחקים לאורך זמן"><img src="media/games.webp" width="1280" height="860" loading="lazy" decoding="async" alt="מסך המשחקים עם גרף של המשחקים לאורך זמן"></a>
+          <div><h3 class="h3">המשחקים שלך לאורך זמן</h3>
+            <ul>
+              <li><b>גרף לכל משחק:</b> ב-<bdi>Fortnite</bdi> כל מפה נשפטת לבד, כי מפה כבדה ומפה קלה הן לא אותו דבר.</li>
+              <li><b>היה שינוי?</b> כתוב שכן רק כשהוא ברור. צריך לפחות 12 משחקים.</li>
+              <li><b>סיכום לחודש:</b> כמה שיחקת ובמה, ככרטיס שאפשר לשמור כתמונה.</li>
+              <li><b>43 משחקים ברשימה</b>, ואפשר להוסיף משחק בעצמך.</li>
+            </ul></div>
+        </article>
+        <article class="show reveal">
+          <a class="shot" href="media/internet.webp" aria-label="הגדלת התמונה: תוצאה של בדיקת אינטרנט: הבעיה אחרי הראוטר"><img src="media/internet.webp" width="1280" height="860" loading="lazy" decoding="async" alt="תוצאה של בדיקת אינטרנט: הבעיה אחרי הראוטר"></a>
+          <div><h3 class="h3">למה הפינג קופץ?</h3>
+            <ul>
+              <li><b>בדיקה של בערך דקה:</b> הבעיה בבית, אחרי הראוטר, או בהורדה במחשב הזה.</li>
+              <li><b>עם מי מדברים:</b> הראוטר, הספק ושלושה שרתים ציבוריים. רק כשלוחצים.</li>
+              <li><b>מה היא לא בודקת:</b> את השרת של המשחק ומכשירים אחרים בבית.</li>
+            </ul></div>
+        </article>
+        <article class="show reveal">
+          <a class="shot" href="media/devices.webp" aria-label="הגדלת התמונה: מסך ציוד ותאורה עם תאורה חיה במשחק"><img src="media/devices.webp" width="1280" height="860" loading="lazy" decoding="async" alt="מסך ציוד ותאורה עם תאורה חיה במשחק"></a>
+          <div><h3 class="h3">עכבר, מקלדת ותאורה</h3>
+            <ul>
+              <li><b>בדיקת ציוד:</b> קצב העכבר, לחיצות כפולות, מקשים ביחד, זמן תגובה וחימום ליד. המקשים לא נשמרים.</li>
+              <li><b>תאורה חיה במשחק:</b> ב-<bdi>ROCCAT Pyro</bdi> המקלדת מראה את ה-FPS ואת מקשי המשחק. היא כבויה עד שמדליקים אותה.</li>
+              <li><b>מהירות עכבר למשחק:</b> חוזרת למה שהיה כשהמשחק נסגר.</li>
+            </ul></div>
+        </article>
+        <article class="show reveal">
+          <a class="shot" href="media/chat.webp" aria-label="הגדלת התמונה: מסך הצ'אט עם שאלה ותשובה בעברית"><img src="media/chat.webp" width="1280" height="860" loading="lazy" decoding="async" alt="מסך הצ'אט עם שאלה ותשובה בעברית"></a>
           <div><h3 class="h3">צ'אט בעברית</h3>
             <ul>
               <li><b>שואלים:</b> "מה מגביל אותי במשחק?" או "איזה שינויים עשית?"</li>
+              <li><b>שכחת להחליף שפה?</b> ברוב המקרים הוא מבין גם <span class="file">akuo</span> במקום שלום.</li>
               <li><b>מבקשים:</b> "תשחרר את ספוטיפיי", ורק היא חוזרת לפעול.</li>
               <li><b>עוצרים:</b> בזמן תשובה כפתור השליחה הופך ל"עצור". גם Esc עובד.</li>
             </ul></div>
         </article>
-        <article class="show reveal">
-          <a class="shot" href="media/devices.webp" aria-label="הגדלת התמונה: מסך ציוד ותאורה עם מהירות עכבר"><img src="media/devices.webp" width="1280" height="860" loading="lazy" decoding="async" alt="מסך ציוד ותאורה עם מהירות עכבר"></a>
-          <div><h3 class="h3">עכבר, מקלדת ותאורה</h3>
-            <ul>
-              <li><b>מהירות עכבר למשחק:</b> חוזרת למה שהיה כשהמשחק נסגר.</li>
-              <li><b>מקש החלפה:</b> עובר בין שתי מהירויות בלחיצה.</li>
-              <li><b>תאורה שנשארת:</b> ב-ROCCAT Pyro האור ממשיך גם כשסוגרים את החלון.</li>
-            </ul></div>
-        </article>
       </div>
+      <p class="small" style="margin:18px 0 0">המשחקים והמספרים בתמונות הם דוגמה, ולא מדידה. תקיעות, תאורה חיה ולמידה עוד לא נבדקו במשחק אמיתי.</p>
       <div class="fair reveal" id="fair">
         <h3 class="h3">מבחן הוגן: זה באמת עוזר?</h3>
-        <p class="lead">באמצע משחק, LootBox מדליק ומכבה את העזרה שלו לסירוגין ומודד כל סיבוב. 12 סיבובים, בערך 9 דקות. אם אין הבדל ברור, הוא אומר את זה.</p>
+        <p class="lead">באמצע משחק, LootBox מדליק ומכבה את העזרה שלו לסירוגין ומודד כל סיבוב. 12 סיבובים, בערך 9 דקות. אם אין הבדל ברור, הוא אומר את זה. המבחן בודק עדיפויות וחיסכון ברקע, ולא את ההקפאה של תוכנות.</p>
         <div class="bars" id="bars" role="img" aria-label="הדמיה של 12 סיבובים, לסירוגין עם העזרה ובלעדיה"></div>
         <p class="key"><span>עם העזרה</span><span>בלי העזרה</span></p>
         <div class="chips" id="fairPick" role="group" aria-label="מצב לדוגמה">
@@ -605,9 +623,12 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
       </div>
       <h3 class="h3 reveal" style="margin-top:clamp(30px,4.6vw,60px)">ועוד כמה דברים</h3>
       <ul class="more reveal">
+        <li><b>ללמוד מה עוזר אצלך:</b> אם מדליקים את זה, LootBox משווה לאורך כמה שעות משחק את ה-FPS עם כל חלק מהעזרה ובלעדיו. לפעמים התשובה היא ששום דבר לא עוזר.</li>
+        <li><b>שינויים קבועים:</b> רשימה של מה שנשאר אחרי המשחק, וכפתור שמחזיר את מה שאפשר.</li>
         <li><b>שחזור באמצע משחק:</b> הכול חוזר, ו-LootBox לא משנה שוב דברים לבד עד סוף המשחק, אלא אם מבקשים.</li>
-        <li><b>תוכנות נגד רמאות וחנויות משחקים:</b> מוגנות מהקפאה, וגם משחק שני שפתוח ברקע.</li>
+        <li><b>מה לא מוקפא:</b> תוכנות נגד רמאות, אנטי-וירוס ובקרת הורים ש-LootBox מזהה, החנות של המשחק שפתוח, ומשחק שני שפתוח ברקע.</li>
         <li><b>הגדרות של <bdi>Fortnite</bdi>:</b> <bdi>LootBox</bdi> קורא אותן ומציע שינוי רק כשיש מה לשפר.</li>
+        <li><b>מחשב נייד:</b> על סוללה LootBox לא מעלה את הגדרות החשמל. עוד לא נבדק על נייד אמיתי.</li>
         <li><b>בדיקת מצב ודוח בעיה:</b> כפתור שבודק מה לא תקין, ודוח שנשמר אצלך.</li>
         <li><b>עדכונים:</b> הורדה שנקטעה ממשיכה, ועדכון שנכשל מחזיר את הגרסה הקודמת.</li>
         <li><b>עברית ואנגלית:</b> מחליפים שפה בתחתית התפריט.</li>
@@ -670,7 +691,7 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
       <div class="section-head reveal">
         <p class="eyebrow">בטיחות</p>
         <h2 class="h2" data-words="drop">שקוף, מקומי וניתן לבדיקה.</h2>
-        <p class="lead">השינויים הזמניים נרשמים ביומן וחוזרים אחורה כשהמשחק נגמר. יש שינויים שנשארים, כמו הגדרות Fortnite.</p>
+        <p class="lead">השינויים הזמניים נרשמים ביומן וחוזרים אחורה כשהמשחק נגמר. יש שינויים שנשארים, כמו הגדרות Fortnite, ורשימה שמחזירה את מה שאפשר.</p>
       </div>
         <div class="log reveal" id="log">
           <div class="log-head"><h3 class="h3">היומן (הדמיה)</h3>
@@ -678,7 +699,7 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
           <ul>
             <li data-s="1"><span class="what">עדיפות המשחק</span><span class="flip"><span class="a" aria-hidden="true">רגילה</span><span class="z">מעל הרגיל</span></span><span class="when">כשהמשחק נפתח</span><span class="mark"><span aria-hidden="true">לפני המשחק</span><span>נרשם ביומן</span><span aria-hidden="true">שוחזר</span></span></li>
             <li data-s="1"><span class="what">תוכנית החשמל</span><span class="flip"><span class="a" aria-hidden="true">התוכנית שלך</span><span class="z">ביצועים גבוהים</span></span><span class="when">כשה-FPS יורד</span><span class="mark"><span aria-hidden="true">לפני המשחק</span><span>נרשם ביומן</span><span aria-hidden="true">שוחזר</span></span></li>
-            <li data-s="1"><span class="what">תוכנה כבדה ברקע</span><span class="flip"><span class="a" aria-hidden="true">פועלת</span><span class="z">מוקפאת</span></span><span class="when">כשה-FPS יורד</span><span class="mark"><span aria-hidden="true">לפני המשחק</span><span>נרשם ביומן</span><span aria-hidden="true">שוחזר</span></span></li>
+            <li data-s="1"><span class="what">תוכנה כבדה ברקע</span><span class="flip"><span class="a" aria-hidden="true">פועלת</span><span class="z">מוקפאת</span></span><span class="when">רק כשצריך</span><span class="mark"><span aria-hidden="true">לפני המשחק</span><span>נרשם ביומן</span><span aria-hidden="true">שוחזר</span></span></li>
             <li class="stays" data-s="1"><span class="what">תוכנה שעולה עם Windows</span><span class="flip"><span class="a" aria-hidden="true">מופעלת</span><span class="z">כבויה</span></span><span class="when">רק כשביקשת</span><span class="mark"><span aria-hidden="true">לפני</span><span>נרשם ביומן</span><span aria-hidden="true" class="keep">נשאר קבוע</span></span></li>
           </ul>
         </div>
@@ -686,8 +707,8 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
       <div class="scanbox"><div class="beam" aria-hidden="true"></div>
       <div class="safe-list" data-drag-group="safety" aria-label="כרטיסי בטיחות שאפשר לסדר בגרירה">
         <div class="safe reveal" data-sort-id="source"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 class="h3">קוד גלוי</h3><p class="small">קוד LootBox.AI נשאר Python גלוי. המתקין כולל את סביבת Python הרשמית הדרושה להפעלה.</p></div></div>
-        <div class="safe reveal" data-sort-id="privacy"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 class="h3">ללא טלמטריה</h3><p class="small">הסריקה והמודל המקומי נשארים במחשב. לרשת יוצאים בדיקת עדכון, פינג, הורדת מודל, וצ'אט Claude אם חיברת אותו.</p></div></div>
-        <div class="safe reveal" data-sort-id="restore"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 class="h3">יומן ושחזור</h3><p class="small">שינויים הפיכים מתועדים ונשמרת דרך לשחזר אותם; פעולות מסוימות, כמו כיבוי תוכנת הפעלה או שינוי הגדרות Fortnite, נשארות.</p></div></div>
+        <div class="safe reveal" data-sort-id="privacy"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 class="h3">ללא טלמטריה</h3><p class="small">הסריקה והמודל המקומי נשארים במחשב. לרשת יוצאים בדיקת עדכון, פינג, בדיקת אינטרנט אם לחצת, הורדת מודל, וצ'אט Claude אם חיברת אותו.</p></div></div>
+        <div class="safe reveal" data-sort-id="restore"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 class="h3">יומן ושחזור</h3><p class="small">שינויים הפיכים מתועדים ונשמרת דרך לשחזר אותם; כיבוי תוכנת הפעלה או שינוי הגדרות Fortnite נשארים, ומחזירים אותם מהרשימה "שינויים קבועים".</p></div></div>
         <div class="safe reveal" data-sort-id="guardrails"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 class="h3">הגנות מפורשות</h3><p class="small">חוקי המערכת חוסמים פעולות בתחומים ותהליכים מוגנים. אפשר לעיין בחוקים לפני הפעלה.</p></div></div>
       </div></div>
       <p class="small reveal" style="margin-top:22px;max-width:70ch">תוכנות אבטחה עשויות לבדוק או להזהיר על פעולות כמו שינוי עדיפויות או השעיית תהליכים. לכן כדאי לקרוא את הקוד ואת מסמך האבטחה לפני שימוש.</p>
@@ -710,7 +731,7 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
       <h3 class="h3 reveal" style="margin-top:clamp(30px,4vw,48px)">מדריך התקנה, שלב אחרי שלב</h3>
       <ol class="guide reveal">
         <li><span><b>מורידים</b> את <span class="file">LootBox.AI.Setup.exe</span> מהכפתור באתר הזה בלבד.</span></li>
-        <li><span><b>פותחים את הקובץ.</b> אם מופיע חלון כחול של Windows, לוחצים "מידע נוסף" ואז "הפעל בכל זאת". הוא מופיע כי הקובץ עוד לא חתום דיגיטלית.</span></li>
+        <li><span><b>פותחים את הקובץ.</b> אם מופיע חלון כחול של Windows, לוחצים "מידע נוסף" ואז "הפעל בכל זאת". הוא מופיע כי הקובץ עוד לא חתום דיגיטלית. אם כתוב "Smart App Control" ואין כפתור כזה, אי אפשר להתקין כרגע במחשב הזה.</span></li>
         <li><span><b>מאשרים</b> את הבקשה של Windows, קוראים את תנאי השימוש ומסמנים שמסכימים.</span></li>
         <li><span><b>לוחצים "הפעלה"</b> במסך הבית. LootBox סורק את המחשב ומתחיל לעקוב אחרי משחקים.</span></li>
         <li><span><b>משחקים.</b> בסוף המשחק מחכה סיכום במסך הבית.</span></li>
@@ -734,11 +755,14 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
         <details><summary class="h3">מה עוזר כשתוכנה כבר לא יכולה לעזור?</summary><p class="small">תלוי במה שמגביל. אם זה המעבד, לפעמים עוזר זיכרון שעובד בזוג: שני מקלות זהים במקום אחד. אם זה כרטיס המסך, מורידים איכות או רזולוציה. LootBox מראה מה מהם מגביל אצלך, לפני שקונים משהו.</p></details>
         <details><summary class="h3">על כמה מחשבים זה נבדק?</summary><p class="small">על מחשב אחד בלבד: Windows 11, מעבד <bdi>Intel i7-12700F</bdi>, כרטיס מסך <bdi>NVIDIA GTX 1650</bdi> וזיכרון של <bdi>16GB</bdi>. במחשב אחר התוצאה יכולה להיות שונה, ויש דברים שעלולים לא לעבוד. כרטיסי מסך של <bdi>AMD</bdi> ו-<bdi>Intel</bdi> עוד לא נבדקו.</p></details>
         <details><summary class="h3">Windows או האנטי-וירוס מזהירים. זה בסדר?</summary><p class="small">הקובץ עוד לא חתום דיגיטלית, ולכן יכולה להופיע אזהרה. אל תכבה את האנטי-וירוס. בדוק שה-SHA-256 של הקובץ זהה לערך שבאתר, ואם הוא שונה אל תפעיל אותו.</p></details>
-        <details><summary class="h3">מה קורה כשאני עוצר?</summary><p class="small">שינויים זמניים, כמו עדיפויות והקפאת אפליקציות, חוזרים למה שהיה. שינויים קבועים, כמו הגדרות Fortnite או כיבוי תוכנה שעולה עם Windows, נשארים, ומחזירים אותם ידנית.</p></details>
+        <details><summary class="h3">Smart App Control חוסם את ההתקנה. מה עושים?</summary><p class="small">זו הגנה של Windows 11 שחוסמת תוכנות לא חתומות ולא מוכרות, ואין בה אפשרות לאשר תוכנה אחת. ל-LootBox עוד אין חתימה דיגיטלית, ולכן אי אפשר להתקין אותו כשההגנה הזאת דולקת. אל תכבה אותה בשבילנו. כשתהיה חתימה, נכתוב את זה כאן.</p></details>
+        <details><summary class="h3">מה קורה כשאני עוצר?</summary><p class="small">LootBox שואל לפני העצירה. אם בוחרים "כן", השינויים הזמניים חוזרים. גם אם בוחרים "לא", ההגדרות חוזרות ותוכנות שהוקפאו משתחררות. רק תוכנות שנסגרו נשארות סגורות. שינויים קבועים, כמו הגדרות Fortnite או תוכנה שעולה עם Windows, מחזירים מהרשימה "שינויים קבועים" במסך הבית.</p></details>
+        <details><summary class="h3">מה קורה לתוכנה שמוקפאת?</summary><p class="small">היא נעצרת במקום: לא מגיבה, לא מקבלת הודעות ולא מנגנת עד שמשחררים אותה. בסוף המשחק, או כשעוצרים את LootBox, היא משתחררת. בהתקנה חדשה זה קורה רק כשחסר זיכרון, או כשהיא ממשיכה להעסיק את המעבד. כדאי לשמור עבודה פתוחה לפני שמשחקים. אפשר גם לכתוב בצ'אט "תגן על" ואת שם התוכנה, והיא לא תוקפא.</p></details>
+        <details><summary class="h3">למה צריך אישור מנהל?</summary><p class="small">ההתקנה, מדידת ה-FPS והעוזר שמבצע את השינויים צריכים אותו. Windows מבקשת את האישור כשלוחצים "הפעלה". בלי אישור העוזר לא נדלק. החלון עצמו רץ בלי הרשאות מנהל.</p></details>
         <details><summary class="h3">באילו משחקים זה נבדק?</summary><p class="small">במשחק אמיתי נבדקו עד עכשיו Fortnite ו-Minecraft Java, על מחשב אחד. משחקים נוספים מזוהים לפי שם, ועוד לא נבדקו במשחק.</p></details>
         <details><summary class="h3">המקלדת שלי תעבוד?</summary><p class="small">על מכשיר אמיתי נבדקו ROCCAT Pyro ו-Razer DeathAdder Essential. ציוד אחר של <bdi>Razer</bdi>, <bdi>Logitech</bdi>, <bdi>SteelSeries</bdi> ו-Corsair קיים בקוד, ועוד לא נבדק על מכשיר.</p></details>
         <details><summary class="h3">אפשר להיחסם במשחק?</summary><p class="small">אנחנו לא יכולים להבטיח שלא. LootBox לא מזריק קוד ולא עוקף אנטי-צ'יט, אבל הוא מקפיא תוכנות אחרות, משנה את עדיפות המשחק ויכול לערוך את קובץ ההגדרות של Fortnite. אף מפעיל משחקים לא אישר אותו. כדאי לקרוא את כללי המשחק לפני השימוש.</p></details>
-        <details><summary class="h3">צריך אינטרנט?</summary><p class="small">למדידת FPS ולשינויים לא. אינטרנט צריך לבדיקת פינג, להורדת מודל AI, לעדכונים, ולצ'אט של Claude אם תחבר מפתח משלך.</p></details>
+        <details><summary class="h3">צריך אינטרנט?</summary><p class="small">למדידת FPS ולשינויים לא. אינטרנט צריך לבדיקות פינג ואינטרנט, להורדת מודל AI, לעדכונים, ולצ'אט של Claude אם תחבר מפתח משלך.</p></details>
       </div>
     </div>
   </section>
@@ -754,8 +778,8 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
       <canvas class="vault" id="vault" aria-hidden="true"></canvas>
       </div>
       <div class="steps plain">
-        <div class="step reveal"><h3 class="h3">מה נשמר</h3><p class="small">הגדרות, תוצאות משחקים, שיחות ורשימת התוכנות המותקנות. הם נשמרים במחשב שלך.</p></div>
-        <div class="step reveal"><h3 class="h3">מה יוצא לרשת</h3><p class="small">בדיקת עדכון, הורדת עדכון או מודל כשאתה לוחץ, ופינג לנתב ול-1.1.1.1 כדי למדוד את החיבור. הודעות צ'אט יוצאות ל-Anthropic רק אם חיברת מפתח Claude.</p></div>
+        <div class="step reveal"><h3 class="h3">מה נשמר</h3><p class="small">הגדרות, שיחות, רשימת התוכנות המותקנות ותוצאות משחקים: מתי שיחקת, מתי המשחק נתקע ומה פעל אז. מבדיקת הציוד נשמרים רק השיאים. הכול במחשב שלך.</p></div>
+        <div class="step reveal"><h3 class="h3">מה יוצא לרשת</h3><p class="small">בדיקת עדכון, הורדת עדכון או מודל כשאתה לוחץ, ופינג לנתב ול-1.1.1.1 כדי למדוד את החיבור. בדיקת האינטרנט, רק כשלוחצים, פונה גם ל-8.8.8.8, ל-9.9.9.9 ולספק שלך. הודעות צ'אט יוצאות ל-Anthropic רק אם חיברת מפתח Claude.</p></div>
         <div class="step reveal"><h3 class="h3">מה לא נשלח</h3><p class="small">אין טלמטריה ואין חשבון. גם דוח בעיה נשמר אצלך, ואתה מחליט אם לשלוח אותו.</p></div>
       </div>
       <p class="small" style="margin-top:20px">הפירוט המלא נמצא באפליקציה, במסך הבית, בכפתור "עזרה ופרטיות".</p>
@@ -781,7 +805,7 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
 
 <footer>
   <div class="wrap">
-    <span class="ltr">LootBox.AI 3.2.3</span>
+    <span class="ltr">LootBox.AI 4.0.0</span>
     <span>נבדק על <bdi>Windows 11</bdi>, במחשב אחד · <bdi>AI</bdi> מקומי לאחר הורדת מודל · המדידות משתנות לפי המחשב והמשחק</span>
     <a class="link tap" href="help.html#terms">תנאי שימוש</a>
     <a class="link tap" href="#privacy">פרטיות</a>
@@ -1651,7 +1675,7 @@ font:inherit;text-align:right;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 </style>
 <dialog id="ask" dir="rtl" aria-labelledby="ask-title">
   <h2 id="ask-title">להוריד את LootBox.AI?</h2>
-  <p>גרסה 3.2.3 ל-Windows 10/11. גודל הקובץ: <span dir="ltr" style="white-space:nowrap">49 MB</span>.</p>
+  <p>גרסה 4.0.0 ל-Windows 10/11. גודל הקובץ: <span dir="ltr" style="white-space:nowrap">50 MB</span>.</p>
   <ol>
     <li>אחרי ההורדה פותחים את <span dir="ltr">LootBox.AI.Setup.exe</span>.</li>
     <li>Windows עלול להזהיר, כי הקובץ עוד לא חתום דיגיטלית. המשך רק אם הורדת אותו מהאתר הזה.</li>

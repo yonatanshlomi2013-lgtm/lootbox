@@ -1,7 +1,7 @@
 {
-  "version": "3.2.3",
+  "version": "4.0.0",
   "setup": "LootBox.AI.Setup.exe",
-  "sha256": "4c41278305bdd28dc5e592641dfbef82c1d0bd4f3bfa27655213d86d97ba61e5",
-  "size": 51654656,
-  "notes": "גלילה נקייה"
+  "sha256": "340f54c1bae3387171b3790f17885d34f8f25c3af0af140907a399114cb1aaf7",
+  "size": 51912704,
+  "notes": "להבין מה קורה במחשב"
 }
