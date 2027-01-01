@@ -466,8 +466,8 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
           <a class="btn btn-ghost" href="#safe">מה הוא משנה במחשב</a>
         </div>
         <p class="small pc-only">זו תוכנה למחשב עם Windows. בטלפון או בטאבלט היא לא תיפתח.</p>
-        <p class="small" style="margin-top:12px">נבדק על Windows 11, ועוד לא על Windows 10 · צריך אישור מנהל · הקובץ עוד לא חתום דיגיטלית · גרסה 4.0.0</p>
-        <p class="small" style="margin-top:6px">SHA-256: <span class="file" style="overflow-wrap:anywhere">340f54c1bae3387171b3790f17885d34f8f25c3af0af140907a399114cb1aaf7</span></p>
+        <p class="small" style="margin-top:12px">נבדק על Windows 11, ועוד לא על Windows 10 · צריך אישור מנהל · הקובץ עוד לא חתום דיגיטלית · גרסה 4.2.1</p>
+        <p class="small" style="margin-top:6px">SHA-256: <span class="file" style="overflow-wrap:anywhere">0155600684f487056f967699e4a40884cf622c28baeee1218ddac9fea602c58f</span></p>
       </div>
       <div class="stage" id="stage" role="img" aria-label="הדמיה של סריקה עם מד FPS וארבעה מדדים, לא מדידה אמיתית">
         <canvas id="dial"></canvas>
@@ -569,13 +569,13 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
             </ul></div>
         </article>
         <article class="show reveal">
-          <a class="shot" href="media/games.webp" aria-label="הגדלת התמונה: מסך המשחקים עם גרף של המשחקים לאורך זמן"><img src="media/games.webp" width="1280" height="860" loading="lazy" decoding="async" alt="מסך המשחקים עם גרף של המשחקים לאורך זמן"></a>
-          <div><h3 class="h3">המשחקים שלך לאורך זמן</h3>
+          <a class="shot" href="media/fix.webp" aria-label="הגדלת התמונה: מה LootBox מצא ומה הוא עשה"><img src="media/fix.webp" width="1080" height="860" loading="lazy" decoding="async" alt="כרטיס אחרי לחיצה על בדוק ותקן: מה LootBox מצא ומה הוא עשה"></a>
+          <div><h3 class="h3">כפתור אחד: בדוק ותקן</h3>
             <ul>
-              <li><b>גרף לכל משחק:</b> ב-<bdi>Fortnite</bdi> כל מפה נשפטת לבד, כי מפה כבדה ומפה קלה הן לא אותו דבר.</li>
-              <li><b>היה שינוי?</b> כתוב שכן רק כשהוא ברור. צריך לפחות 12 משחקים.</li>
-              <li><b>סיכום לחודש:</b> כמה שיחקת ובמה, ככרטיס שאפשר לשמור כתמונה.</li>
-              <li><b>43 משחקים ברשימה</b>, ואפשר להוסיף משחק בעצמך.</li>
+              <li><b>קודם מה שחוסם FPS:</b> הגבלה ישנה במשחק, דרייבר מסך חסר, או מחשב נייד שלא מחובר לחשמל.</li>
+              <li><b>תוקן ונבדק שוב:</b> אחרי כל תיקון LootBox קורא את ההגדרה מחדש. מה שלא הצליח, כתוב שלא הצליח.</li>
+              <li><b>משהו שמשנה את התמונה?</b> הוא שואל קודם.</li>
+              <li><b>התחרטת?</b> "החזר הכול כמו שהיה".</li>
             </ul></div>
         </article>
         <article class="show reveal">
@@ -607,7 +607,7 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
             </ul></div>
         </article>
       </div>
-      <p class="small" style="margin:18px 0 0">המשחקים והמספרים בתמונות הם דוגמה, ולא מדידה. תקיעות, תאורה חיה ולמידה עוד לא נבדקו במשחק אמיתי.</p>
+      <p class="small" style="margin:18px 0 0">המשחקים והמספרים בתמונות הם דוגמה, ולא מדידה. תקיעות ותאורה חיה עוד לא נבדקו במשחק אמיתי.</p>
       <div class="fair reveal" id="fair">
         <h3 class="h3">מבחן הוגן: זה באמת עוזר?</h3>
         <p class="lead">באמצע משחק, LootBox מדליק ומכבה את העזרה שלו לסירוגין ומודד כל סיבוב. 12 סיבובים, בערך 9 דקות. אם אין הבדל ברור, הוא אומר את זה. המבחן בודק עדיפויות וחיסכון ברקע, ולא את ההקפאה של תוכנות.</p>
@@ -623,7 +623,6 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
       </div>
       <h3 class="h3 reveal" style="margin-top:clamp(30px,4.6vw,60px)">ועוד כמה דברים</h3>
       <ul class="more reveal">
-        <li><b>ללמוד מה עוזר אצלך:</b> אם מדליקים את זה, LootBox משווה לאורך כמה שעות משחק את ה-FPS עם כל חלק מהעזרה ובלעדיו. לפעמים התשובה היא ששום דבר לא עוזר.</li>
         <li><b>שינויים קבועים:</b> רשימה של מה שנשאר אחרי המשחק, וכפתור שמחזיר את מה שאפשר.</li>
         <li><b>שחזור באמצע משחק:</b> הכול חוזר, ו-LootBox לא משנה שוב דברים לבד עד סוף המשחק, אלא אם מבקשים.</li>
         <li><b>מה לא מוקפא:</b> תוכנות נגד רמאות, אנטי-וירוס ובקרת הורים ש-LootBox מזהה, החנות של המשחק שפתוח, ומשחק שני שפתוח ברקע.</li>
@@ -677,7 +676,7 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
           <article class="device"><span class="tag ok">נבדק על החומרה</span><h3 class="h3 ltr">Razer DeathAdder Essential</h3><p class="small">דולק, מהבהב או כבוי, וגם החלפת DPI במקש אחד.</p></article>
           <article class="device"><span class="tag std">עוד לא נבדק על מכשיר</span><h3 class="h3">מכשירי Razer אחרים</h3><p class="small">התמיכה משתנה לפי הדגם והיכולת שהיצרן חושף. LootBox מציג מה זוהה ומה אפשר לשלוט בו.</p></article>
           <article class="device"><span class="tag std">עוד לא נבדק על מכשיר</span><h3 class="h3">תאורה דינמית</h3><p class="small">תמיכה אפשרית במכשירים תואמים של Windows Dynamic Lighting; הזמינות תלויה במכשיר ובהגדרות Windows.</p></article>
-          <article class="device"><span class="tag std">סריקה</span><h3 class="h3">מחברים משהו חדש?</h3><p class="small">לוחצים "הפעלה", ו-LootBox מחפש אותו ואומר אם יש לו תמיכה.</p></article>
+          <article class="device"><span class="tag std">סריקה</span><h3 class="h3">מחברים משהו חדש?</h3><p class="small">לוחצים "בדוק ותקן", ו-LootBox מחפש אותו ואומר אם יש לו תמיכה.</p></article>
         </div>
       </div>
       <div class="dots" id="dots" aria-hidden="true"></div>
@@ -733,9 +732,9 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
         <li><span><b>מורידים</b> את <span class="file">LootBox.AI.Setup.exe</span> מהכפתור באתר הזה בלבד.</span></li>
         <li><span><b>פותחים את הקובץ.</b> אם מופיע חלון כחול של Windows, לוחצים "מידע נוסף" ואז "הפעל בכל זאת". הוא מופיע כי הקובץ עוד לא חתום דיגיטלית. אם כתוב "Smart App Control" ואין כפתור כזה, אי אפשר להתקין כרגע במחשב הזה.</span></li>
         <li><span><b>מאשרים</b> את הבקשה של Windows, קוראים את תנאי השימוש ומסמנים שמסכימים.</span></li>
-        <li><span><b>לוחצים "הפעלה"</b> במסך הבית. LootBox סורק את המחשב ומתחיל לעקוב אחרי משחקים.</span></li>
+        <li><span><b>לוחצים "בדוק ותקן"</b> במסך הבית. LootBox סורק את המחשב ומתחיל לעקוב אחרי משחקים.</span></li>
         <li><span><b>משחקים.</b> בסוף המשחק מחכה סיכום במסך הבית.</span></li>
-        <li><span><b>רוצים לדעת אם זה עוזר?</b> פותחים משחק, נכנסים ל"משחקים" ולוחצים "התחלת מבחן".</span></li>
+        <li><span><b>רוצים לדעת אם זה עוזר?</b> פותחים משחק, וכותבים בצ'אט "תתחיל מבחן הוגן".</span></li>
         <li><span><b>להסיר:</b> הגדרות Windows, "אפליקציות מותקנות", LootBox.AI, "הסר התקנה".</span></li>
       </ol>
       <p class="small" style="margin-top:12px">לפני התקנה: <a href="help.html#trouble" class="link tap">פתרון תקלות</a> · <a href="help.html#av" class="link tap">מידע על אבטחה והתרעות אנטי-וירוס</a></p>
@@ -756,9 +755,9 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
         <details><summary class="h3">על כמה מחשבים זה נבדק?</summary><p class="small">על מחשב אחד בלבד: Windows 11, מעבד <bdi>Intel i7-12700F</bdi>, כרטיס מסך <bdi>NVIDIA GTX 1650</bdi> וזיכרון של <bdi>16GB</bdi>. במחשב אחר התוצאה יכולה להיות שונה, ויש דברים שעלולים לא לעבוד. כרטיסי מסך של <bdi>AMD</bdi> ו-<bdi>Intel</bdi> עוד לא נבדקו.</p></details>
         <details><summary class="h3">Windows או האנטי-וירוס מזהירים. זה בסדר?</summary><p class="small">הקובץ עוד לא חתום דיגיטלית, ולכן יכולה להופיע אזהרה. אל תכבה את האנטי-וירוס. בדוק שה-SHA-256 של הקובץ זהה לערך שבאתר, ואם הוא שונה אל תפעיל אותו.</p></details>
         <details><summary class="h3">Smart App Control חוסם את ההתקנה. מה עושים?</summary><p class="small">זו הגנה של Windows 11 שחוסמת תוכנות לא חתומות ולא מוכרות, ואין בה אפשרות לאשר תוכנה אחת. ל-LootBox עוד אין חתימה דיגיטלית, ולכן אי אפשר להתקין אותו כשההגנה הזאת דולקת. אל תכבה אותה בשבילנו. כשתהיה חתימה, נכתוב את זה כאן.</p></details>
-        <details><summary class="h3">מה קורה כשאני עוצר?</summary><p class="small">LootBox שואל לפני העצירה. אם בוחרים "כן", השינויים הזמניים חוזרים. גם אם בוחרים "לא", ההגדרות חוזרות ותוכנות שהוקפאו משתחררות. רק תוכנות שנסגרו נשארות סגורות. שינויים קבועים, כמו הגדרות Fortnite או תוכנה שעולה עם Windows, מחזירים מהרשימה "שינויים קבועים" במסך הבית.</p></details>
+        <details><summary class="h3">מה קורה כשאני עוצר?</summary><p class="small">LootBox שואל לפני העצירה. אם בוחרים "כן", השינויים הזמניים חוזרים. גם אם בוחרים "לא", ההגדרות חוזרות ותוכנות שהוקפאו משתחררות. רק תוכנות שנסגרו נשארות סגורות. שינויים קבועים, כמו הגדרות Fortnite או תוכנה שעולה עם Windows, מחזירים מהרשימה "שינויים קבועים" במסך הבית, תחת "פרטים וכלים".</p></details>
         <details><summary class="h3">מה קורה לתוכנה שמוקפאת?</summary><p class="small">היא נעצרת במקום: לא מגיבה, לא מקבלת הודעות ולא מנגנת עד שמשחררים אותה. בסוף המשחק, או כשעוצרים את LootBox, היא משתחררת. בהתקנה חדשה זה קורה רק כשחסר זיכרון, או כשהיא ממשיכה להעסיק את המעבד. כדאי לשמור עבודה פתוחה לפני שמשחקים. אפשר גם לכתוב בצ'אט "תגן על" ואת שם התוכנה, והיא לא תוקפא.</p></details>
-        <details><summary class="h3">למה צריך אישור מנהל?</summary><p class="small">ההתקנה, מדידת ה-FPS והעוזר שמבצע את השינויים צריכים אותו. Windows מבקשת את האישור כשלוחצים "הפעלה". בלי אישור העוזר לא נדלק. החלון עצמו רץ בלי הרשאות מנהל.</p></details>
+        <details><summary class="h3">למה צריך אישור מנהל?</summary><p class="small">ההתקנה, מדידת ה-FPS והעוזר שמבצע את השינויים צריכים אותו. Windows מבקשת את האישור כשלוחצים "בדוק ותקן". בלי אישור העוזר לא נדלק. החלון עצמו רץ בלי הרשאות מנהל.</p></details>
         <details><summary class="h3">באילו משחקים זה נבדק?</summary><p class="small">במשחק אמיתי נבדקו עד עכשיו Fortnite ו-Minecraft Java, על מחשב אחד. משחקים נוספים מזוהים לפי שם, ועוד לא נבדקו במשחק.</p></details>
         <details><summary class="h3">המקלדת שלי תעבוד?</summary><p class="small">על מכשיר אמיתי נבדקו ROCCAT Pyro ו-Razer DeathAdder Essential. ציוד אחר של <bdi>Razer</bdi>, <bdi>Logitech</bdi>, <bdi>SteelSeries</bdi> ו-Corsair קיים בקוד, ועוד לא נבדק על מכשיר.</p></details>
         <details><summary class="h3">אפשר להיחסם במשחק?</summary><p class="small">אנחנו לא יכולים להבטיח שלא. LootBox לא מזריק קוד ולא עוקף אנטי-צ'יט, אבל הוא מקפיא תוכנות אחרות, משנה את עדיפות המשחק ויכול לערוך את קובץ ההגדרות של Fortnite. אף מפעיל משחקים לא אישר אותו. כדאי לקרוא את כללי המשחק לפני השימוש.</p></details>
@@ -782,7 +781,7 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
         <div class="step reveal"><h3 class="h3">מה יוצא לרשת</h3><p class="small">בדיקת עדכון, הורדת עדכון או מודל כשאתה לוחץ, ופינג לנתב ול-1.1.1.1 כדי למדוד את החיבור. בדיקת האינטרנט, רק כשלוחצים, פונה גם ל-8.8.8.8, ל-9.9.9.9 ולספק שלך. הודעות צ'אט יוצאות ל-Anthropic רק אם חיברת מפתח Claude.</p></div>
         <div class="step reveal"><h3 class="h3">מה לא נשלח</h3><p class="small">אין טלמטריה ואין חשבון. גם דוח בעיה נשמר אצלך, ואתה מחליט אם לשלוח אותו.</p></div>
       </div>
-      <p class="small" style="margin-top:20px">הפירוט המלא נמצא באפליקציה, במסך הבית, בכפתור "עזרה ופרטיות".</p>
+      <p class="small" style="margin-top:20px">הפירוט המלא נמצא באפליקציה, במסך הבית, תחת "פרטים וכלים", בכפתור "עזרה ופרטיות".</p>
     </div>
   </section>
 
@@ -805,7 +804,7 @@ addEventListener('error', () => document.documentElement.classList.remove('js'))
 
 <footer>
   <div class="wrap">
-    <span class="ltr">LootBox.AI 4.0.0</span>
+    <span class="ltr">LootBox.AI 4.2.1</span>
     <span>נבדק על <bdi>Windows 11</bdi>, במחשב אחד · <bdi>AI</bdi> מקומי לאחר הורדת מודל · המדידות משתנות לפי המחשב והמשחק</span>
     <a class="link tap" href="help.html#terms">תנאי שימוש</a>
     <a class="link tap" href="#privacy">פרטיות</a>
@@ -1675,7 +1674,7 @@ font:inherit;text-align:right;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 </style>
 <dialog id="ask" dir="rtl" aria-labelledby="ask-title">
   <h2 id="ask-title">להוריד את LootBox.AI?</h2>
-  <p>גרסה 4.0.0 ל-Windows 10/11. גודל הקובץ: <span dir="ltr" style="white-space:nowrap">50 MB</span>.</p>
+  <p>גרסה 4.2.1 ל-Windows 10/11. גודל הקובץ: <span dir="ltr" style="white-space:nowrap">50 MB</span>.</p>
   <ol>
     <li>אחרי ההורדה פותחים את <span dir="ltr">LootBox.AI.Setup.exe</span>.</li>
     <li>Windows עלול להזהיר, כי הקובץ עוד לא חתום דיגיטלית. המשך רק אם הורדת אותו מהאתר הזה.</li>
